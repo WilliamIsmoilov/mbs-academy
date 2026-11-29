@@ -1,6 +1,7 @@
 import { ChildProps } from '@/types/indeex'
 import Navbar from './_components/navbar'
 import Sidebar from './_components/sidebar'
+import ReviewModel from '@/components/modals/review.model'
 
 interface Props extends ChildProps {
   params: Promise<{ lng: string; courseId: string }>
@@ -16,6 +17,7 @@ const Layout = async ({ params, children }: Props) => {
           <div className='mx-auto w-full max-w-5xl'>{children}</div>
         </section>
       </div>
+      <ReviewModel />
     </div>
   )
 }

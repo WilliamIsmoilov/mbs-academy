@@ -68,3 +68,7 @@ export const profileSchema = z.object({
   github: z.url().optional(),
   youtube: z.url().optional(),
 })
+
+export const reviewSchema = z.object({
+  data: z.string(),
+})

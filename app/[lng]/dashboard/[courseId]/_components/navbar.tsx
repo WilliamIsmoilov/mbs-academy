@@ -12,9 +12,11 @@ import {
 import useTranslate from '@/hooks/use-transalte'
 import { MoreVertical, Star } from 'lucide-react'
 import DropdownContent from './dropdownContent'
+import { useReview } from '@/hooks/use-review'
 
 function Navbar() {
   const t = useTranslate()
+  const { onOpen } = useReview()
 
   return (
     <div className='  fixed inset-x-0 top-0 z-50 flex h-[10vh] w-full items-center justify-between border-b  px-4 lg:pl-80'>
@@ -26,6 +28,7 @@ function Navbar() {
         <div
           className='hidden cursor-pointer items-center gap-1 opacity-50 transition-all duration-200 hover:opacity-100 md:flex'
           role='button'
+          onClick={onOpen}
         >
           <Star size={20} />
           <p>{t('evaluation')}</p>
