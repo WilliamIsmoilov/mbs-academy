@@ -312,3 +312,87 @@ export const unCompleteLesson = async (lessonId: string, path: string) => {
     throw new Error('Something wnet wrong', err as Error)
   }
 }
+
+export const addFavouriteCourse = async (courseId: string, clerkId: string) => {
+  try {
+    await connectToDatabase()
+    const isFavourite = await User.findOne({
+      clerkId,
+      favouriteCourses: courseId,
+    })
+
+    if (isFavourite) {
+      throw new Error('Course is already added to facourite')
+    }
+
+    const user = await User.findOne({ clerkId })
+
+    await User.findByIdAndUpdate(user._id, {
+      $push: { favouriteCourses: courseId },
+    })
+  } catch (err) {
+    throw new Error('Something wnet wrong favourite add ')
+  }
+}
+
+export const addArchiveCourse = async (courseId: string, clerkId: string) => {
+  try {
+    await connectToDatabase()
+    const isArchive = await User.findOne({
+      clerkId,
+      archiveCourses: courseId,
+    })
+
+    if (isArchive) {
+      throw new Error('Course is already added to archive')
+    }
+
+    const user = await User.findOne({ clerkId })
+
+    await User.findByIdAndUpdate(user._id, {
+      $push: { archiveCourses: courseId },
+    })
+  } catch (err) {
+    throw new Error('Something wnet wrong archive add ')
+  }
+}
+
+export const unFavouriteCourse = async (courseId: string, clerkId: string) => {
+  try {
+    await connectToDatabase()
+
+    const user = await User.findOne({ clerkId })
+    await User.findByIdAndUpdate(user._id, {
+      $pull: { favouriteCourses: courseId },
+    })
+  } catch (error) {
+    throw new Error('UnFavourite course something went wrong')
+  }
+}
+
+export const unArchiveCourse = async (courseId: string, clerkId: string) => {
+  try {
+    await connectToDatabase()
+
+    const user = await User.findOne({ clerkId })
+    await User.findByIdAndUpdate(user._id, {
+      $pull: { archiveCourses: courseId },
+    })
+  } catch (error) {
+    throw new Error('unArchiveCourse course something went wrong')
+  }
+}
+
+export const getUserCourseState = async (courseId: string, clerkId: string) => {
+  await connectToDatabase()
+  const user = await User.findOne({ clerkId }).lean()
+
+  return {
+    isFavourite: !!user?.favouriteCourses?.some(
+      (id: any) => id.toString() === courseId,
+    ),
+    isArchive: !!user?.archiveCourses?.some(
+      (id: any) => id.toString() === courseId,
+    ),
+  }
+}

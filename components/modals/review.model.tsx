@@ -13,7 +13,7 @@ import { Field } from '../ui/field'
 import { Textarea } from '../ui/textarea'
 import { Button } from '../ui/button'
 import { useAuth } from '@clerk/nextjs'
-import { createReview, getReview } from '@/actions/review.action'
+import { createReview, getReview, updateReview } from '@/actions/review.action'
 import { useParams } from 'next/navigation'
 import { toast } from 'sonner'
 import { IReview } from '@/app.types'
@@ -31,10 +31,16 @@ const ReviewModel = () => {
   })
   const onSubmit = async (values: z.infer<typeof reviewSchema>) => {
     startLoading()
+
     const data = { ...values, rating }
-    const promise = createReview(data, userId!, `${courseId}`)
-      .then(() => onClose())
-      .finally(() => stopLoading())
+    let promise
+    if (review) {
+      promise = updateReview({ ...data, _id: review._id })
+    } else {
+      promise = createReview(data, userId!, `${courseId}`)
+    }
+
+    promise.then(() => onClose()).finally(() => stopLoading())
 
     toast.promise(promise, {
       loading: 'Loading...',
@@ -54,8 +60,11 @@ const ReviewModel = () => {
       }
       stopLoading()
     }
-    fetchReview()
-  }, [isOpen])
+    if (review && userId) {
+      fetchReview()
+    }
+  }, [isOpen, userId])
+  console.log('clerkId:', userId)
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -63,7 +72,11 @@ const ReviewModel = () => {
         {isLoading && <FillLoading />}
         <div className='flex flex-col items-center justify-center space-y-4'>
           <div className='mt-4 text-xl font-medium font-spaceGrotesk'>
-            Ushbu kusrni qanday baxolaysiz
+            {review
+              ? "Fikringizni o'zgartirishingiz mumkin"
+              : rating
+                ? 'Nega bunday baho berdingiz?'
+                : 'Ushbu kursni qanday baholaysiz?'}
           </div>
           <ReactStars
             value={rating}
@@ -97,7 +110,7 @@ const ReviewModel = () => {
                   disabled={isLoading}
                   className='font-spaceGrotesk font-bold'
                 >
-                  Tasdiqlash
+                  {review ? "O'zgartirish" : 'Tasdiqlash'}
                 </Button>
               </div>
             </form>

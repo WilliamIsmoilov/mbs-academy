@@ -115,7 +115,7 @@ export const getNextLesson = async (lessonId: string, courseId: string) => {
     )
 
     if (lessonIndex === lesson.length - 1) {
-      return null
+      return 'Compelted'
     }
 
     const nextLesson = lesson[lessonIndex + 1]
