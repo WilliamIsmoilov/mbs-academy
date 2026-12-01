@@ -1,43 +1,65 @@
 'use client'
 
-import React from 'react'
-import { Avatar, AvatarFallback } from '../ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
 import { Button } from '../ui/button'
 import { Flag } from 'lucide-react'
 import dynamic from 'next/dynamic'
+import { IReview } from '@/app.types'
+import { formatDistanceToNow } from 'date-fns'
+import { cn } from '@/lib/utils'
+import { useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { setFlag } from '@/actions/review.action'
+import { toast } from 'sonner'
 const ReactStars = dynamic(() => import('react-stars'), { ssr: false })
 
-const InstructorReviewCard = () => {
+const InstructorReviewCard = ({ review }: { review: IReview }) => {
+  const [isLoading, setIsLoading] = useState(false)
+  const pathname = usePathname()
+  const handleFlag = async () => {
+    setIsLoading(true)
+    const promise = setFlag(review._id, !review.isFlag, pathname).finally(() =>
+      setIsLoading(false),
+    )
+
+    toast.promise(promise, {
+      loading: 'Loading...',
+      success: 'Review flagged successfully',
+      error: 'Error flagging review',
+    })
+  }
   return (
     <div className='flex gap-4 border-b pb-4'>
       <div className='flex-1'>
         <div className='flex gap-3'>
           <Avatar>
-            <AvatarFallback className='uppercase'>SB</AvatarFallback>
+            <AvatarImage src={review.user.picture} />
+            <AvatarFallback className='uppercase'>
+              {review.user.fullName}
+            </AvatarFallback>
           </Avatar>
 
           <div className='flex flex-col'>
             <div className='font-spaceGrotesk text-sm'>
-              John Doe
-              <span className='text-xs text-muted-foreground'> 3 days ago</span>
+              {review.user.fullName}
+              <span className='text-xs text-muted-foreground'>
+                {formatDistanceToNow(new Date(review.createdAt))} ago
+              </span>
             </div>
             <ReactStars value={4.5} edit={false} color2='#E59819' />
 
             <div className='font-spaceGrotesk font-bold'>
-              Full Course Reactjs
+              {review.course.title}
             </div>
-            <p className='text-sm text-muted-foreground'>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta
-              amet reprehenderit tenetur voluptas nesciunt corrupti, omnis
-              molestiae et expedita, accusantium at debitis adipisci illo odit
-              error porro velit iusto. Nobis!
-            </p>
+            <p className='text-sm text-muted-foreground'>{review.data}</p>
           </div>
         </div>
       </div>
 
-      <Button variant={'ghost'} className='self-start'>
-        <Flag className='text-muted-foreground' />
+      <Button variant={'ghost'} className='self-start' onClick={handleFlag}>
+        <Flag
+          className={cn('text-muted-foreground', review.isFlag && 'fill-white')}
+        />
       </Button>
     </div>
   )

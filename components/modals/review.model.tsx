@@ -64,7 +64,6 @@ const ReviewModel = () => {
       fetchReview()
     }
   }, [isOpen, userId])
-  console.log('clerkId:', userId)
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>

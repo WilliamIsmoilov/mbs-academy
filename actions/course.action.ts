@@ -31,6 +31,8 @@ export const getCourses = async (params: GetCourseParams) => {
     const { clerkId, page = 1, pageSize = 6 } = params
     const skipAmount = (page - 1) * pageSize
     const user = await User.findOne({ clerkId })
+    const { _id } = user
+
     const courses = await Course.find({ instructor: user._id })
       .skip(skipAmount)
       .limit(pageSize)
@@ -38,8 +40,33 @@ export const getCourses = async (params: GetCourseParams) => {
     const totalCourses = await Course.find({
       instructor: user._id,
     }).countDocuments()
+
     const isNext = totalCourses > skipAmount + courses.length
-    return { courses, isNext, totalCourses }
+
+    const allCourses = await Course.find({ instructor: _id })
+      .select('purchases currentPrice')
+      .populate({
+        path: 'purchases',
+        model: Purchase,
+        select: 'course',
+        populate: {
+          path: 'course',
+          model: Course,
+          select: 'currentPrice',
+        },
+      })
+
+    const totalEarnings = allCourses
+      .map(p => p.purchases)
+      .flat()
+      .map(p => p.course.currentPrice)
+      .reduce((a, b) => a + b, 0)
+
+    const totalStudents = allCourses
+      .map(c => c.purchases.length)
+      .reduce((a, b) => a + b, 0)
+
+    return { courses, isNext, totalCourses, totalEarnings, totalStudents }
   } catch (error) {
     throw new Error('Something went wrong getCourse:', error as Error)
   }
