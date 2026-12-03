@@ -1,4 +1,3 @@
-// components/shared/cookies-provider.tsx
 'use client'
 import { CookiesProvider } from 'react-cookie'
 

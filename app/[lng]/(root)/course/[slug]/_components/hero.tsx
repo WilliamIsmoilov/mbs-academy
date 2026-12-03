@@ -32,14 +32,16 @@ const Hero = (course: ICourse) => {
         </div>
 
         <div className='flex items-center gap-2 font-spaceGrotesk'>
-          <p className=' font-bold text-[#E59819]'>4.5</p>
-          <ReactStars count={5} value={4.5} />
-          <p className='font-bold'>(199)</p>
+          <p className=' font-bold text-[#E59819]'>{course.rating}</p>
+          <ReactStars count={5} value={course.rating} />
+          <p className='font-bold'>{course.reviewCount}</p>
         </div>
 
         <div className='flex items-center gap-2'>
           <PiStudentBold className='size-6' />
-          <p className='font-spaceGrotesk font-bold'>80 {t('students')}</p>
+          <p className='font-spaceGrotesk font-bold'>
+            {course.purchasedStudents} {t('students')}
+          </p>
         </div>
 
         <div className='flex items-center gap-2'>

@@ -1,7 +1,7 @@
 'use client'
 
 import { getCourseSections } from '@/actions/section.action'
-import { ICourse, ISection } from '@/app.types'
+import { ICourse, IReview, ISection } from '@/app.types'
 import ReviewCard from '@/components/cards/review.card'
 import {
   Accordion,
@@ -23,18 +23,26 @@ import {
 import { useEffect, useState } from 'react'
 import SectionList from './section-list'
 import SectionLoading from '@/components/shared/section-loading'
+import { getCourseReviews } from '@/actions/review.action'
+import AllReviws from './all-reviews'
 
 const Overview = (course: ICourse) => {
   const t = useTranslate()
 
   const [isLoading, setIsLoading] = useState(true)
   const [sections, setSections] = useState<ISection[]>([])
+  const [reviews, setReviews] = useState<IReview[]>([])
 
   useEffect(() => {
     const getData = async () => {
       try {
-        const res = await getCourseSections(course._id)
-        setSections(res)
+        const [sections, reviews] = await Promise.all([
+          getCourseSections(course._id),
+          getCourseReviews(course._id, 6),
+        ])
+
+        setSections(sections)
+        setReviews(reviews)
         setIsLoading(false)
       } catch (error) {
         setIsLoading(false)
@@ -126,34 +134,30 @@ const Overview = (course: ICourse) => {
         </div>
       </div>
 
-      <div className='mt-8 flex flex-col pb-20'>
-        <div className='mt-6 flex items-center gap-1 font-spaceGrotesk text-xl'>
-          <Star className='fill-[#DD6B20] text-[#DD6B20]' />
-          <div className='font-medium'>
-            {t('reviewCourse')}: <span className='font-bold'>4.5</span>
+      {reviews.length ? (
+        <div className='mt-8 flex flex-col pb-20'>
+          <div className='mt-6 flex items-center gap-1 font-spaceGrotesk text-xl'>
+            <Star className='fill-[#DD6B20] text-[#DD6B20]' />
+            <div className='font-medium'>
+              {t('reviewCourse')}:{' '}
+              <span className='font-bold'>{course.rating}</span>
+            </div>
+            <Dot />
+            <div className='font-medium'>
+              <span className='font-bold'>{course.reviewCount} </span>
+              {t('review')}
+            </div>
           </div>
-          <Dot />
-          <div className='font-medium'>
-            <span className='font-bold'>20</span>
-            {t('review')}
+
+          <div className='mt-5 grid grid-cols-1 gap-2 lg:grid-cols-2'>
+            {reviews.map(review => (
+              <ReviewCard review={review} key={review._id} />
+            ))}
           </div>
-        </div>
 
-        <div className='mt-5 grid grid-cols-1 gap-2 lg:grid-cols-2'>
-          <ReviewCard />
-          <ReviewCard />
-          <ReviewCard />
-          <ReviewCard />
+          {course.reviewCount > 6 && <AllReviws {...course} />}
         </div>
-
-        <Button
-          size={'lg'}
-          rounded={'full'}
-          className='mx-auto mt-6 flex justify-center'
-        >
-          {t('viewAll')}
-        </Button>
-      </div>
+      ) : null}
     </>
   )
 }
