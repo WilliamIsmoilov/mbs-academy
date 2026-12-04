@@ -25,6 +25,8 @@ import SectionList from './section-list'
 import SectionLoading from '@/components/shared/section-loading'
 import { getCourseReviews } from '@/actions/review.action'
 import AllReviws from './all-reviews'
+import NoResult from '@/components/shared/no-result'
+import ReviewLoading from '@/components/shared/review-laoding'
 
 const Overview = (course: ICourse) => {
   const t = useTranslate()
@@ -134,7 +136,9 @@ const Overview = (course: ICourse) => {
         </div>
       </div>
 
-      {reviews.length ? (
+      {isLoading ? (
+        <ReviewLoading />
+      ) : !isLoading && reviews.length ? (
         <div className='mt-8 flex flex-col pb-20'>
           <div className='mt-6 flex items-center gap-1 font-spaceGrotesk text-xl'>
             <Star className='fill-[#DD6B20] text-[#DD6B20]' />
@@ -157,7 +161,9 @@ const Overview = (course: ICourse) => {
 
           {course.reviewCount > 6 && <AllReviws {...course} />}
         </div>
-      ) : null}
+      ) : (
+        <NoResult title={t('noReviews')} desc={t('noReviewsDescription')} />
+      )}
     </>
   )
 }

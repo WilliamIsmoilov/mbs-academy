@@ -10,7 +10,7 @@ const NoResult = ({ desc, title }: Props) => {
   return (
     <div className=' mt-10 flex w-full flex-col items-center justify-center'>
       <Image
-        src='/assets/notfound.webp'
+        src='/assets/not-found.png'
         width={270}
         height={270}
         className='block object-contain'

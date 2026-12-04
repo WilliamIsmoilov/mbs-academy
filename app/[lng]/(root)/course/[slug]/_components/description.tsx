@@ -34,7 +34,7 @@ const Description = (course: ICourse) => {
 
     toast.promise(promise, {
       loading: t('loading'),
-      success: t('Succesfully'),
+      success: t('successfully'),
       error: t('error'),
     })
   }

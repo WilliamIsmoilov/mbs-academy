@@ -111,10 +111,7 @@ const AllCourses = ({ result }: Props) => {
       </div>
 
       {courses.length === 0 && (
-        <NoResult
-          title='Nothing had found for this search'
-          desc="Find the courses that suit you! 🚀 Currently, we don't have any courses matching your search. They'll be added soon! 💡"
-        />
+        <NoResult title={t('noCourses')} desc={t('noCourseDescription')} />
       )}
 
       <div className='mt-10'>

@@ -8,8 +8,10 @@ import { ChevronsUpDown, Dot } from 'lucide-react'
 import React from 'react'
 import { calculateTotalDuration } from '../../../../../../lib/utils'
 import LessonList from './lesson-list'
+import useTranslate from '@/hooks/use-transalte'
 
 const SectionList = (section: ISection) => {
+  const t = useTranslate()
   return (
     <AccordionItem className='mt-1 border-none' value={section.title}>
       <AccordionTrigger className='accordion-course flex w-full items-center  bg-primary p-4 hover:no-underline'>
@@ -21,9 +23,13 @@ const SectionList = (section: ISection) => {
             </div>
           </div>
           <div className='hidden items-center text-sm lg:flex'>
-            <div>{section.lessons.length} darslik</div>
+            <div>
+              {section.lessons.length} {t('lessons')}
+            </div>
             <Dot />
-            <div>{calculateTotalDuration(section.lessons)} minutes</div>
+            <div>
+              {calculateTotalDuration(section.lessons)} {t('hours')}
+            </div>
           </div>
         </div>
       </AccordionTrigger>
