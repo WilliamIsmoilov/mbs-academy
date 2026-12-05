@@ -14,10 +14,12 @@ import useTranslate from '@/hooks/use-transalte'
 import Mobile from './mobile'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
+import { useCart } from '@/hooks/use-carts'
 
 const Navbar = () => {
   const t = useTranslate()
   const pathname = usePathname()
+  const { cartsLength } = useCart()
 
   const lng = pathname.split('/')[1] || 'en'
 
@@ -47,12 +49,24 @@ const Navbar = () => {
         {/* RIGHT */}
         <div className='flex items-center gap-2'>
           <div className='flex items-center gap-2 md:border-r md:pr-3'>
-            <div className='hidden md:flex'>
+            <div className='hidden md:flex gap-1'>
               <GlobalSearch />
               <LangDropdown />
 
-              <Button size='icon' variant='ghost'>
-                <ShoppingCart />
+              <Button
+                size='icon'
+                variant={cartsLength() ? 'secondary' : 'ghost'}
+                asChild
+                className='relative'
+              >
+                <Link href={'/shopping/carts'}>
+                  <ShoppingCart />
+                  {cartsLength() ? (
+                    <div className='absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-destructive'>
+                      {cartsLength()}
+                    </div>
+                  ) : null}
+                </Link>
               </Button>
             </div>
 

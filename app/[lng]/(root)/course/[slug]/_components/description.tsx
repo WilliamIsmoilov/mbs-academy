@@ -14,30 +14,38 @@ import { GrCertificate } from 'react-icons/gr'
 import { BiCategory } from 'react-icons/bi'
 import { useState } from 'react'
 import { useAuth } from '@clerk/nextjs'
-import { purchaseCourse } from '@/actions/course.action'
-import { useParams, useRouter } from 'next/navigation'
-import { toast } from 'sonner'
+
+import { useRouter } from 'next/navigation'
+
 import FillLoading from '@/components/shared/fill-loading'
+import { useCart } from '@/hooks/use-carts'
 
 const Description = (course: ICourse) => {
   const t = useTranslate()
   const { userId } = useAuth()
   const router = useRouter()
-  const { lng } = useParams()
+
   const [IsLoading, setIsLoading] = useState(false)
+  const { addToCart } = useCart()
 
-  const onPurchase = async () => {
+  const onCart = () => {
     setIsLoading(true)
-    const promise = purchaseCourse(course._id, userId!)
-      .then(() => router.push(`/${lng}/dashboard/${course._id}`))
-      .catch(() => setIsLoading(false))
-
-    toast.promise(promise, {
-      loading: t('loading'),
-      success: t('successfully'),
-      error: t('error'),
-    })
+    addToCart(course)
+    router.push('/shopping/cart')
   }
+
+  // const onPurchase = async () => {
+  //   setIsLoading(true)
+  //   const promise = purchaseCourse(course._id, userId!)
+  //     .then(() => router.push(`/${lng}/dashboard/${course._id}`))
+  //     .catch(() => setIsLoading(false))
+
+  //   toast.promise(promise, {
+  //     loading: t('loading'),
+  //     success: t('successfully'),
+  //     error: t('error'),
+  //   })
+  // }
   return (
     <div className='rounded-md border bg-secondary/50 p-4 shadow-lg dark:shadow-white/20 lg:sticky lg:top-24 lg:p-6'>
       <div className='flex items-center justify-between font-spaceGrotesk'>
@@ -57,18 +65,22 @@ const Description = (course: ICourse) => {
         </div>
       </div>
 
-      <Button size={'lg'} className='mt-4 w-full font-bold'>
-        {t('addToCart')}
+      <Button
+        size={'lg'}
+        className='mt-2 w-full font-bold relative'
+        onClick={onCart}
+        disabled={IsLoading}
+      >
+        {t('buyNow')}
       </Button>
+
       <Button
         size={'lg'}
         className='mt-2 w-full font-bold relative'
         variant={'outline'}
-        onClick={onPurchase}
         disabled={IsLoading}
       >
-        {IsLoading && <FillLoading />}
-        {t('buyNow')}
+        {t('addWishlist')}
       </Button>
 
       <p className='my-3 text-center text-sm text-muted-foreground'>
