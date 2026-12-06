@@ -20,7 +20,7 @@ const Page = () => {
 
       <div className='container mx-auto mt-12 max-w-6xl'>
         <div className='grid grid-cols-3 gap-2 max-md:grid-cols-1'>
-          <Card className='col-span-2 bg-gradient-to-t from-secondary to-background'>
+          <Card className='col-span-2 bg-linear-to-t from-secondary to-background'>
             <CardContent className='py-4'>
               {carts.length > 0 && (
                 <>
@@ -44,7 +44,7 @@ const Page = () => {
               </div>
             </CardContent>
           </Card>
-          <Card className='bg-gradient-to-t from-secondary to-background'>
+          <Card className='bg-linear-to-t from-secondary to-background'>
             <CardContent className='py-4'>
               <h1 className='font-spaceGrotesk text-2xl font-bold'>
                 {t('results')}

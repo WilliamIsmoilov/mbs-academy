@@ -8,7 +8,7 @@ export function ThemeProvider({
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return (
-    <NextThemesProvider {...props} enableSystem={false}>
+    <NextThemesProvider {...props} enableSystem={true}>
       {children}
     </NextThemesProvider>
   )

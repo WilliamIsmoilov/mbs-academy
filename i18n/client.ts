@@ -10,6 +10,11 @@ import { useCookies } from 'react-cookie'
 import resourcesToBackend from 'i18next-resources-to-backend'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { getOptions, languages, cookieName } from './settings'
+import en from '@/locales/en.json'
+import uz from '@/locales/uz.json'
+import ru from '@/locales/ru.json'
+import tr from '@/locales/tr.json'
+import kr from '@/locales/kr.json'
 
 const runsOnServerSide = typeof window === 'undefined'
 
@@ -17,13 +22,20 @@ const runsOnServerSide = typeof window === 'undefined'
 i18next
   .use(initReactI18next)
   .use(LanguageDetector)
-  .use(
-    resourcesToBackend(
-      (language: string) => import(`../locales/${language}.json`),
-    ),
-  )
+  // .use(
+  //   resourcesToBackend(
+  //     (language: string) => import(`../locales/${language}.json`),
+  //   ),
+  // )
   .init({
     ...getOptions(),
+    resources: {
+      en: { translation: en },
+      uz: { translation: uz },
+      ru: { translation: ru },
+      tr: { translation: tr },
+      kr: { translation: kr },
+    },
     lng: undefined, // let detect the language on client side
     detection: {
       order: ['path', 'htmlTag', 'cookie', 'navigator'],
@@ -59,5 +71,5 @@ export function useTranslation(lng: string) {
       setCookie(cookieName, lng, { path: '/' })
     }, [lng, cookies.i18next])
   }
-  return ret
+  return { ...ret, t: i18n.getFixedT(lng) }
 }

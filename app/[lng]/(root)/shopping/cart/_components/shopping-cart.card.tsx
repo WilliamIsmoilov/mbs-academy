@@ -60,7 +60,7 @@ const ShoppingCartCard = (cart: Props) => {
         </div> */}
 
         <h1 className='font-spaceGrotesk text-xl font-bold max-md:hidden'>
-          {totalPrice().toLocaleString('en-US', {
+          {cart.currentPrice.toLocaleString('en-US', {
             style: 'currency',
             currency: 'USD',
           })}
