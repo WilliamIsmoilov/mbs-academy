@@ -17,10 +17,15 @@ import { useAuth } from '@clerk/nextjs'
 
 import { useRouter } from 'next/navigation'
 
-import FillLoading from '@/components/shared/fill-loading'
 import { useCart } from '@/hooks/use-carts'
+import Link from 'next/link'
 
-const Description = (course: ICourse) => {
+interface Props {
+  course: ICourse
+  isPurchased: boolean
+}
+
+const Description = ({ course, isPurchased }: Props) => {
   const t = useTranslate()
   const { userId } = useAuth()
   const router = useRouter()
@@ -34,18 +39,6 @@ const Description = (course: ICourse) => {
     router.push('/shopping/cart')
   }
 
-  // const onPurchase = async () => {
-  //   setIsLoading(true)
-  //   const promise = purchaseCourse(course._id, userId!)
-  //     .then(() => router.push(`/${lng}/dashboard/${course._id}`))
-  //     .catch(() => setIsLoading(false))
-
-  //   toast.promise(promise, {
-  //     loading: t('loading'),
-  //     success: t('successfully'),
-  //     error: t('error'),
-  //   })
-  // }
   return (
     <div className='rounded-md border bg-secondary/50 p-4 shadow-lg dark:shadow-white/20 lg:sticky lg:top-24 lg:p-6'>
       <div className='flex items-center justify-between font-spaceGrotesk'>
@@ -65,14 +58,20 @@ const Description = (course: ICourse) => {
         </div>
       </div>
 
-      <Button
-        size={'lg'}
-        className='mt-2 w-full font-bold relative'
-        onClick={onCart}
-        disabled={IsLoading}
-      >
-        {t('buyNow')}
-      </Button>
+      {isPurchased ? (
+        <Button size={'lg'} className='mt-2 w-full font-bold relative' asChild>
+          <Link href={`/dashboard/${course._id}`}>{t('toLesson')}</Link>
+        </Button>
+      ) : (
+        <Button
+          size={'lg'}
+          className='mt-2 w-full font-bold relative'
+          onClick={onCart}
+          disabled={IsLoading}
+        >
+          {t('buyNow')}
+        </Button>
+      )}
 
       <Button
         size={'lg'}

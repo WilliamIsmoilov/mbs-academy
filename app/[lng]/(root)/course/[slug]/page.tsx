@@ -13,7 +13,12 @@ import {
 import CourseCard from '@/components/cards/course.card'
 import { translation } from '@/i18n/server'
 import { ICourse } from '@/app.types'
-import { getDetailedCourse, getFeaturedCourses } from '@/actions/course.action'
+import {
+  getDetailedCourse,
+  getFeaturedCourses,
+  getIsPurchased,
+} from '@/actions/course.action'
+import { auth } from '@clerk/nextjs/server'
 
 interface Props {
   params: Promise<{ lng: string; slug: string }>
@@ -21,9 +26,11 @@ interface Props {
 
 const Page = async ({ params }: Props) => {
   const { lng, slug } = await params
+  const { userId } = await auth()
   const { t } = await translation(lng)
   const courseJSON = await getDetailedCourse(slug)
   const coursesJSON = await getFeaturedCourses()
+  const isPurchased = await getIsPurchased(userId!, slug)
   const course = JSON.parse(JSON.stringify(courseJSON))
   const courses = JSON.parse(JSON.stringify(coursesJSON))
   return (
@@ -37,7 +44,7 @@ const Page = async ({ params }: Props) => {
             <Overview {...course} />
           </div>
           <div className='col-span-1 max-lg:col-span-3'>
-            <Description {...course} />
+            <Description course={course} isPurchased={isPurchased} />
           </div>
         </div>
 

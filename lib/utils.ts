@@ -165,3 +165,12 @@ export const getTimeLocale = (lng: string) => {
   if (lng === 'ru') return ru
   if (lng === 'ko') return ko
 }
+
+export const generateNumericId = (): string => {
+  let id = ''
+  for (let i = 0; i < 4; i++) {
+    id += Math.floor(Math.random() * 10).toString()
+  }
+
+  return id
+}

@@ -438,3 +438,18 @@ export const getUserCourseState = async (courseId: string, clerkId: string) => {
     ),
   }
 }
+
+export const getIsPurchased = async (clerkId: string, courseId: string) => {
+  try {
+    await connectToDatabase()
+    const user = await User.findOne({ clerkId })
+    const isPurchased = await Purchase.findOne({
+      user: user._id,
+      course: courseId,
+    })
+
+    return !!isPurchased
+  } catch (err) {
+    throw new Error('Failure get purchased course')
+  }
+}

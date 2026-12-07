@@ -59,7 +59,7 @@ const Navbar = () => {
                 asChild
                 className='relative'
               >
-                <Link href={'/shopping/carts'}>
+                <Link href={'/shopping/cart'}>
                   <ShoppingCart />
                   {cartsLength() ? (
                     <div className='absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-destructive'>

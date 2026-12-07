@@ -1,5 +1,6 @@
 'use client'
 
+import { purchaseCourse } from '@/actions/course.action'
 import { payment } from '@/actions/payment.action'
 import FillLoading from '@/components/shared/fill-loading'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -9,14 +10,18 @@ import { Input } from '@/components/ui/input'
 import { useCart } from '@/hooks/use-carts'
 import useTranslate from '@/hooks/use-transalte'
 import { addressSchema } from '@/lib/validation'
+import { useAuth } from '@clerk/nextjs'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   CardCvcElement,
   CardExpiryElement,
   CardNumberElement,
+  useElements,
+  useStripe,
 } from '@stripe/react-stripe-js'
 import { AlertCircle } from 'lucide-react'
 import { useTheme } from 'next-themes'
+import { useParams, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import z from 'zod'
@@ -26,7 +31,12 @@ const Checkout = () => {
   const [error, setError] = useState('')
   const { resolvedTheme } = useTheme()
   const t = useTranslate()
-  const { totalPrice, taxes } = useCart()
+  const { totalPrice, taxes, carts, clearCart } = useCart()
+
+  const elements = useElements()
+  const stripe = useStripe()
+  const { userId } = useAuth()
+  const router = useRouter()
 
   const cardStyles = {
     base: {
@@ -56,8 +66,45 @@ const Checkout = () => {
   })
 
   const onSubmit = async (values: z.infer<typeof addressSchema>) => {
-    await payment(2000)
+    if (!stripe || !elements) return null
+    setLoading(true)
+
+    const { address, city, fullName, zip } = values
+
+    const { error, paymentMethod } = await stripe.createPaymentMethod({
+      type: 'card',
+      card: elements.getElement(CardNumberElement)!,
+      billing_details: {
+        name: fullName,
+        address: { line1: address, city, postal_code: zip },
+      },
+    })
+
+    if (error) {
+      setLoading(false)
+      setError(`${t('paymentError')}  ${error.message}`)
+    } else {
+      const price = totalPrice() + taxes()
+
+      const clientSecret = await payment(price, userId!, paymentMethod.id)
+
+      const { error, paymentIntent } = await stripe.confirmCardPayment(
+        clientSecret!,
+      )
+
+      if (error) {
+        setLoading(false)
+        setError(`${t('paymentError')}  ${error.message}`)
+      } else {
+        for (const course of carts) {
+          purchaseCourse(course._id, userId!)
+        }
+        router.push(`/shopping/success?pi=${paymentIntent.id}`)
+        setTimeout(clearCart, 5000)
+      }
+    }
   }
+
   return (
     <>
       {loading && <FillLoading />}
