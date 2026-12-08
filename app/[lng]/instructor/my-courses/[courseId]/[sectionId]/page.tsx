@@ -1,4 +1,4 @@
-import Header from '../../../_components/header'
+import Header from '../../../../../../components/shared/header'
 import { Separator } from '@/components/ui/separator'
 import { getSectionById, getSections } from '@/actions/section.action'
 import { Button } from '@/components/ui/button'

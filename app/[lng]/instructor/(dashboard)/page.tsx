@@ -1,4 +1,4 @@
-import Header from '../_components/header'
+import Header from '../../../../components/shared/header'
 import StatisticCard from '@/components/cards/statistics.card'
 import { MessagesSquare, MonitorPlay } from 'lucide-react'
 import { GrMoney } from 'react-icons/gr'

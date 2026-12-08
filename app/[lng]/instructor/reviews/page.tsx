@@ -1,5 +1,5 @@
 import React from 'react'
-import Header from '../_components/header'
+import Header from '../../../../components/shared/header'
 import { Separator } from '@/components/ui/separator'
 import InstructorReviewCard from '@/components/cards/instructor-review'
 import { auth } from '@clerk/nextjs/server'

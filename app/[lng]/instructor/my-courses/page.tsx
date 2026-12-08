@@ -1,5 +1,5 @@
 import { getCourses } from '@/actions/course.action'
-import Header from '../_components/header'
+import Header from '../../../../components/shared/header'
 import InstructorCourseCard from '@/components/cards/instructor-course'
 import { auth } from '@clerk/nextjs/server'
 import { SearchParamsProps } from '@/app.types'

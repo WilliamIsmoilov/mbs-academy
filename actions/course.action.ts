@@ -453,3 +453,59 @@ export const getIsPurchased = async (clerkId: string, courseId: string) => {
     throw new Error('Failure get purchased course')
   }
 }
+
+export const getProgressCourse = async (clerkId: string, courseId: string) => {
+  try {
+    await connectToDatabase()
+
+    const sections = await Section.find({ course: courseId }).populate({
+      path: 'lessons',
+      model: Lesson,
+      options: { sort: { order: 1 } },
+    })
+
+    const lessons = sections.map(section => section.lessons).flat()
+    const lessonIds = lessons.map(lesson => lesson._id)
+
+    const validCompletedLessons = await UserProgress.find({
+      userId: clerkId,
+      lessonId: { $in: lessonIds },
+      isCompleted: true,
+    })
+
+    const progressPercentage =
+      (validCompletedLessons.length / lessons.length) * 100
+
+    return progressPercentage
+  } catch (err) {}
+}
+
+export const getStudentCourse = async (clerkId: string) => {
+  try {
+    await connectToDatabase()
+    const user = await User.findOne({ clerkId }).select('_id')
+
+    const purchasedCourses = await Purchase.find({ user: user._id }).populate({
+      path: 'course',
+      model: Course,
+      select: 'title price _id previewImage slug category currentPrice',
+    })
+
+    const courses = purchasedCourses.filter(el => el.course !== null)
+
+    const allCourses = []
+
+    for (const item of courses) {
+      const progress = await getProgressCourse(clerkId, item.course._id)
+      allCourses.push({ ...item._doc, progress })
+    }
+
+    const expences = allCourses
+      .map(c => c.course.currentPrice)
+      .reduce((a, b) => a + b, 0)
+
+    return { allCourses, expences }
+  } catch (err) {
+    throw new Error('Failure on getting students course')
+  }
+}
