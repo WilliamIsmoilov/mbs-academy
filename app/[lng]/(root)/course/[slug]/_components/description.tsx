@@ -19,6 +19,8 @@ import { useRouter } from 'next/navigation'
 
 import { useCart } from '@/hooks/use-carts'
 import Link from 'next/link'
+import { toast } from 'sonner'
+import { addWishListCourse } from '@/actions/course.action'
 
 interface Props {
   course: ICourse
@@ -37,6 +39,20 @@ const Description = ({ course, isPurchased }: Props) => {
     setIsLoading(true)
     addToCart(course)
     router.push('/shopping/cart')
+  }
+
+  const onAdd = () => {
+    if (!userId) return toast.error('Please Sign up first!')
+    setIsLoading(true)
+    const promise = addWishListCourse(course._id, userId!).finally(() =>
+      setIsLoading(false),
+    )
+
+    toast.promise(promise, {
+      loading: t('loading'),
+      success: t('successfully'),
+      error: `${t('alreadyAdded')} WishList!`,
+    })
   }
 
   return (
@@ -78,6 +94,7 @@ const Description = ({ course, isPurchased }: Props) => {
         className='mt-2 w-full font-bold relative'
         variant={'outline'}
         disabled={IsLoading}
+        onClick={onAdd}
       >
         {t('addWishlist')}
       </Button>

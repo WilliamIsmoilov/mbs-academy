@@ -399,6 +399,28 @@ export const addArchiveCourse = async (courseId: string, clerkId: string) => {
   }
 }
 
+export const addWishListCourse = async (courseId: string, clerkId: string) => {
+  try {
+    await connectToDatabase()
+    const isWishlist = await User.findOne({
+      clerkId,
+      wishListCourses: courseId,
+    })
+
+    if (isWishlist) {
+      throw new Error('Course is already added to wish list')
+    }
+
+    const user = await User.findOne({ clerkId })
+
+    await User.findByIdAndUpdate(user._id, {
+      $push: { wishListCourses: courseId },
+    })
+  } catch (err) {
+    throw new Error('Failure on add wish list course')
+  }
+}
+
 export const unFavouriteCourse = async (courseId: string, clerkId: string) => {
   try {
     await connectToDatabase()
@@ -507,5 +529,25 @@ export const getStudentCourse = async (clerkId: string) => {
     return { allCourses, expences }
   } catch (err) {
     throw new Error('Failure on getting students course')
+  }
+}
+
+export const getWishList = async (clerkId: string) => {
+  try {
+    await connectToDatabase()
+
+    const user = await User.findOne({ clerkId }).select('wishListCourses')
+
+    const wishList = await Course.find({ _id: { $in: user.wishListCourses } })
+      .select('previewImage title slug oldPrice currentPrice instructor')
+      .populate({
+        path: 'instructor',
+        select: 'fullName picture',
+        model: User,
+      })
+
+    return wishList
+  } catch (error) {
+    throw new Error('Failure on getting wish list')
   }
 }

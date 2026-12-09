@@ -11,9 +11,15 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { setFlag } from '@/actions/review.action'
 import { toast } from 'sonner'
+import { FaCheck } from 'react-icons/fa6'
+import { FaTimes } from 'react-icons/fa'
 const ReactStars = dynamic(() => import('react-stars'), { ssr: false })
 
-const InstructorReviewCard = ({ review }: { review: IReview }) => {
+interface Props {
+  review: IReview
+  isProfile?: boolean
+}
+const InstructorReviewCard = ({ review, isProfile }: Props) => {
   const [isLoading, setIsLoading] = useState(false)
   const pathname = usePathname()
   const handleFlag = async () => {
@@ -56,11 +62,25 @@ const InstructorReviewCard = ({ review }: { review: IReview }) => {
         </div>
       </div>
 
-      <Button variant={'ghost'} className='self-start' onClick={handleFlag}>
-        <Flag
-          className={cn('text-muted-foreground', review.isFlag && 'fill-white')}
-        />
-      </Button>
+      {isProfile ? (
+        <Button variant={'ghost'} size={'icon'} className='self-start'>
+          {review.isFlag ? <FaTimes /> : <FaCheck />}
+        </Button>
+      ) : (
+        <Button
+          variant={'ghost'}
+          size={'icon'}
+          className='self-start'
+          onClick={handleFlag}
+        >
+          <Flag
+            className={cn(
+              'text-muted-foreground',
+              review.isFlag && 'fill-white',
+            )}
+          />
+        </Button>
+      )}
     </div>
   )
 }

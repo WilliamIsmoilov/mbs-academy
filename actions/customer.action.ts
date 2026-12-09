@@ -63,3 +63,18 @@ export const getCustomerCards = async (clerkId: string) => {
     throw new Error('failure on get customer card')
   }
 }
+
+export const getPaymentIntent = async (clerkId: string) => {
+  try {
+    const customer = await getCustomer(clerkId)
+
+    const payments = await stripe.paymentIntents.list({
+      customer: customer.id,
+      limit: 100,
+      expand: ['data.payment_method'],
+    })
+    return payments.data
+  } catch (err) {
+    throw new Error('failure on get customer intents')
+  }
+}
