@@ -1,12 +1,29 @@
 'use client'
 
+import { detachPayment } from '@/actions/customer.action'
 import { ICard } from '@/app.types'
 import { Button } from '@/components/ui/button'
 import useTranslate from '@/hooks/use-transalte'
 import { Trash2 } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { toast } from 'sonner'
 
 const CreditCard = ({ card }: { card: ICard }) => {
   const t = useTranslate()
+  const pathname = usePathname()
+
+  const onDelete = async () => {
+    const isConfirm = confirm('Are you sure you want to delete this card ?')
+    if (isConfirm) {
+      const promise = detachPayment(card.id, pathname)
+
+      toast.promise(promise, {
+        loading: t('loading'),
+        success: t('successfully'),
+        error: t('error'),
+      })
+    }
+  }
   return (
     <div className='flex justify-between border-b pb-2'>
       <div>
@@ -27,7 +44,7 @@ const CreditCard = ({ card }: { card: ICard }) => {
           size={'icon'}
           variant={'destructive'}
           className='size-8'
-          //   onClick={onDelete}
+          onClick={onDelete}
         >
           <Trash2 className='size-4' />
         </Button>

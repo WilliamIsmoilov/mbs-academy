@@ -3,6 +3,7 @@
 import User from '@/database/user.model'
 import { connectToDatabase } from '@/lib/mongoose'
 import stripe from '@/lib/stripe'
+import { revalidatePath } from 'next/cache'
 
 export const createCustomer = async (userId: string) => {
   try {
@@ -31,7 +32,8 @@ export const getCustomer = async (clerkId: string) => {
 
     if (!customerId) return createCustomer(_id)
 
-    return await stripe.customers.retrieve(customerId)
+    const res = await stripe.customers.retrieve(customerId)
+    return JSON.parse(JSON.stringify(res))
   } catch (err) {
     throw new Error('Failure on get Customer')
   }
@@ -40,9 +42,21 @@ export const getCustomer = async (clerkId: string) => {
 export const attachPayment = async (
   paymentMethod: string,
   customer: string,
+  path?: string,
 ) => {
   try {
-    return await stripe.paymentMethods.attach(paymentMethod, { customer })
+    path && revalidatePath(path)
+    const res = await stripe.paymentMethods.attach(paymentMethod, { customer })
+    return JSON.parse(JSON.stringify(res))
+  } catch (err) {
+    throw new Error('Failure on Attach payment')
+  }
+}
+
+export const detachPayment = async (paymentMethod: string, path: string) => {
+  try {
+    await stripe.paymentMethods.detach(paymentMethod)
+    revalidatePath(path)
   } catch (err) {
     throw new Error('Failure on Attach payment')
   }

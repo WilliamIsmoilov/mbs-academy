@@ -16,6 +16,7 @@ import { LngParams } from '@/types/indeex'
 import { auth } from '@clerk/nextjs/server'
 import { format } from 'date-fns'
 import CreditCard from './_components/credit.card'
+import AddPaymentMethod from './_components/add-payment-method'
 
 const Page = async ({ params }: LngParams) => {
   const { lng } = await params
@@ -37,6 +38,7 @@ const Page = async ({ params }: LngParams) => {
           {cards.map(card => (
             <CreditCard key={card.id} card={JSON.parse(JSON.stringify(card))} />
           ))}
+          <AddPaymentMethod />
         </div>
         <div className='col-span-2 mt-4 flex flex-col space-y-2 p-4'>
           <Table>
