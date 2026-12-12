@@ -26,7 +26,8 @@ export const payment = async (
 
     return paymentIntent.client_secret
   } catch (err) {
-    throw new Error('Could not proceed payment:', { cause: err })
+    const result = err as Error
+    throw new Error(result.message)
   }
 }
 
@@ -36,6 +37,17 @@ export const retrievePayment = async (pi: string) => {
       expand: ['payment_method'],
     })
   } catch (err) {
-    throw new Error('Failure payment retrieve', { cause: err })
+    const result = err as Error
+    throw new Error(result.message)
+  }
+}
+
+export const applyCoupon = async (code: string) => {
+  try {
+    const coupon = await stripe.coupons.retrieve(code)
+    return JSON.parse(JSON.stringify(coupon))
+  } catch (err) {
+    const result = err as Error
+    throw new Error(result.message)
   }
 }

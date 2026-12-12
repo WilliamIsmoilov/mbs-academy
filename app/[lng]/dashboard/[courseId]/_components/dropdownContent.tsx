@@ -80,11 +80,12 @@ const DropdownContent = () => {
   }, [userId, courseId])
 
   return (
-    <DropdownMenuContent className='w-[300px] mt-2'>
+    <DropdownMenuContent className='w-75 mt-2'>
       <DropdownMenuItem
         className='cursor-pointer gap-2'
         onClick={() => {
-          favourite ? onRemove('favourite') : onAdd('favourite')
+          if (favourite) onRemove('favourite')
+          else onAdd('favourite')
         }}
       >
         <Heart
@@ -97,7 +98,8 @@ const DropdownContent = () => {
       <DropdownMenuItem
         className='cursor-pointer gap-2'
         onClick={() => {
-          archive ? onRemove('archive') : onAdd('archive')
+          if (archive) onRemove('archive')
+          else onAdd('archive')
         }}
       >
         <FolderArchive size={20} className={cn(archive && 'fill-blue-500')} />

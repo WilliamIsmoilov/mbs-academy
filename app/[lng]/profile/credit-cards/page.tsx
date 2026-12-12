@@ -46,7 +46,7 @@ const Page = async ({ params }: LngParams) => {
 
             <TableHeader>
               <TableRow className='bg-secondary'>
-                <TableHead className='w-[100px]'>{t('invoice')}</TableHead>
+                <TableHead className='w-25'>{t('invoice')}</TableHead>
                 <TableHead>{t('status')}</TableHead>
                 <TableHead>{t('paymentMethod')}</TableHead>
                 <TableHead>{t('date')}</TableHead>

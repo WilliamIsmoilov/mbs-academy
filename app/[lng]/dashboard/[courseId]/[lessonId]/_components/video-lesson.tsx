@@ -33,20 +33,6 @@ const VideoLesson = ({ lesson }: Props) => {
   const searchParams = useSearchParams()
   const sectionId = searchParams.get('s')
   const videoPlayerRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (videoPlayerRef.current) {
-      const player = new Vimeo(videoPlayerRef.current, {
-        id: +lesson.videoUrl,
-        responsive: true,
-        autoplay: true,
-      })
-
-      player.ready().then(() => setIsLoading(false))
-      player.on('ended', onEnd)
-    }
-  }, [lesson, pathname])
-
   const onEnd = async () => {
     setIsLoading(true)
     const nextLesson = getNextLesson(lesson._id, `${courseId}`).then(res =>
@@ -66,6 +52,20 @@ const VideoLesson = ({ lesson }: Props) => {
       error: t('error'),
     })
   }
+
+  useEffect(() => {
+    if (videoPlayerRef.current) {
+      const player = new Vimeo(videoPlayerRef.current, {
+        id: +lesson.videoUrl,
+        responsive: true,
+        autoplay: true,
+      })
+
+      player.ready().then(() => setIsLoading(false))
+      player.on('ended', onEnd)
+    }
+  }, [lesson, pathname])
+
   return (
     <>
       {isLoading && (

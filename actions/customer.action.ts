@@ -20,7 +20,8 @@ export const createCustomer = async (userId: string) => {
     await User.findByIdAndUpdate(userId, { customerId: customer.id })
     return customer
   } catch (err) {
-    throw new Error('cutsomer create error', { cause: err })
+    const result = err as Error
+    throw new Error(result.message)
   }
 }
 
@@ -35,7 +36,8 @@ export const getCustomer = async (clerkId: string) => {
     const res = await stripe.customers.retrieve(customerId)
     return JSON.parse(JSON.stringify(res))
   } catch (err) {
-    throw new Error('Failure on get Customer')
+    const result = err as Error
+    throw new Error(result.message)
   }
 }
 
@@ -45,11 +47,12 @@ export const attachPayment = async (
   path?: string,
 ) => {
   try {
-    path && revalidatePath(path)
+    if (path) revalidatePath(path)
     const res = await stripe.paymentMethods.attach(paymentMethod, { customer })
     return JSON.parse(JSON.stringify(res))
   } catch (err) {
-    throw new Error('Failure on Attach payment')
+    const result = err as Error
+    throw new Error(result.message)
   }
 }
 
@@ -58,7 +61,8 @@ export const detachPayment = async (paymentMethod: string, path: string) => {
     await stripe.paymentMethods.detach(paymentMethod)
     revalidatePath(path)
   } catch (err) {
-    throw new Error('Failure on Attach payment')
+    const result = err as Error
+    throw new Error(result.message)
   }
 }
 
@@ -74,7 +78,8 @@ export const getCustomerCards = async (clerkId: string) => {
 
     return paymentMethods.data
   } catch (err) {
-    throw new Error('failure on get customer card')
+    const result = err as Error
+    throw new Error(result.message)
   }
 }
 
@@ -89,6 +94,7 @@ export const getPaymentIntent = async (clerkId: string) => {
     })
     return payments.data
   } catch (err) {
-    throw new Error('failure on get customer intents')
+    const result = err as Error
+    throw new Error(result.message)
   }
 }

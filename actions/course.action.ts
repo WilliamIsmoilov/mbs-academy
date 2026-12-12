@@ -10,7 +10,7 @@ import { cache } from 'react'
 import Section from '@/database/section.modal'
 import Lesson from '@/database/lesson.model'
 import { calculateTotalDuration } from '@/lib/utils'
-import { QueryFilter } from 'mongoose'
+import { QueryFilter, Types } from 'mongoose'
 import Purchase from '@/database/purchase.model'
 import UserProgress from '@/database/user-progress.model'
 import Review from '@/database/review.model'
@@ -453,10 +453,10 @@ export const getUserCourseState = async (courseId: string, clerkId: string) => {
 
   return {
     isFavourite: !!user?.favouriteCourses?.some(
-      (id: any) => id.toString() === courseId,
+      (id: Types.ObjectId) => id.toString() === courseId,
     ),
     isArchive: !!user?.archiveCourses?.some(
-      (id: any) => id.toString() === courseId,
+      (id: Types.ObjectId) => id.toString() === courseId,
     ),
   }
 }
