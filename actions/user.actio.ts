@@ -1,7 +1,7 @@
 'use server'
 
 import { connectToDatabase } from '@/lib/mongoose'
-import { ICreatedUser, IUpdateUser } from './types'
+import { GetPaginationParams, ICreatedUser, IUpdateUser } from './types'
 import User from '@/database/user.model'
 import { revalidatePath } from 'next/cache'
 import Review from '@/database/review.model'
@@ -71,5 +71,26 @@ export const getUserReviews = async (clerkId: string) => {
     return reviews
   } catch (err) {
     throw new Error('Failure on getting user reviews')
+  }
+}
+
+export const getAdminInstructors = async (params: GetPaginationParams) => {
+  try {
+    await connectToDatabase()
+    const { page = 1, pageSize = 3 } = params
+    const skipAmount = (page - 1) * pageSize
+
+    const instructors = await User.find({ role: 'instructor' })
+      .skip(skipAmount)
+      .limit(pageSize)
+      .sort({ createdAt: -1 })
+
+    const totalInstructor = await User.countDocuments({ role: 'instructor' })
+    const isNext = totalInstructor > skipAmount * instructors.length
+
+    return { instructors, totalInstructor, isNext }
+  } catch (err) {
+    const result = err as Error
+    throw new Error(result.message)
   }
 }

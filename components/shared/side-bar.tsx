@@ -1,17 +1,31 @@
 'use client'
 
+import { INavlinks } from '@/app.types'
 import { Button } from '@/components/ui/button'
-import { instructorNavLinks } from '@/constants'
+import { adminNavLinks, instructorNavLinks, profileNavLinks } from '@/constants'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-const SideBar = () => {
+interface Props {
+  page: 'admin' | 'instructor' | 'user'
+}
+const SideBar = ({ page }: Props) => {
   const pathname = usePathname()
+
+  const getNavLinks = () => {
+    if (page === 'admin') {
+      return adminNavLinks
+    } else if (page === 'instructor') {
+      return instructorNavLinks
+    } else {
+      return profileNavLinks
+    }
+  }
   return (
     <div className='fixed inset-0 mt-[10vh] h-[90vh] w-[300px] pl-8'>
       <div className='container mt-6'>
         <div className='flex flex-col space-y-3'>
-          {instructorNavLinks.map(item => (
+          {getNavLinks().map(item => (
             <Link key={item.route} href={item.route}>
               <Button
                 className='flex w-full justify-start gap-2'

@@ -18,8 +18,9 @@ const ReactStars = dynamic(() => import('react-stars'), { ssr: false })
 interface Props {
   review: IReview
   isProfile?: boolean
+  isAdmin?: boolean
 }
-const InstructorReviewCard = ({ review, isProfile }: Props) => {
+const InstructorReviewCard = ({ review, isProfile, isAdmin }: Props) => {
   const [isLoading, setIsLoading] = useState(false)
   const pathname = usePathname()
   const handleFlag = async () => {
@@ -35,7 +36,12 @@ const InstructorReviewCard = ({ review, isProfile }: Props) => {
     })
   }
   return (
-    <div className='flex gap-4 border-b pb-4'>
+    <div
+      className={cn(
+        'relative flex gap-4 border-b pb-4 pt-2',
+        isAdmin && 'bg-background p-2 rounded-md',
+      )}
+    >
       <div className='flex-1'>
         <div className='flex gap-3'>
           <Avatar>

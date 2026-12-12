@@ -1,12 +1,14 @@
+import Navbar from '@/components/shared/navbar'
+import SideBar from '@/components/shared/side-bar'
 import { ChildProps } from '@/types/indeex'
-import Sidebar from './_components/sidebar'
 
 function Layout({ children }: ChildProps) {
   return (
     <>
-      <Sidebar />
-      <main className='w-full p-4 pr-[420px] max-md:pr-24'>
-        <div className='size-full rounded-md bg-gradient-to-b from-background to-secondary px-4 pb-4'>
+      <Navbar isProfile />
+      <SideBar page='user' />
+      <main className='w-full pl-80 pt-[12vh] px-4'>
+        <div className='size-full rounded-md bg-secondary px-4 pb-4'>
           {children}
         </div>
       </main>
