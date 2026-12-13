@@ -1,13 +1,18 @@
 'use client'
 
+import { IUser } from '@/app.types'
 import InstructorCard from '@/components/cards/instructor.card'
+import NoResult from '@/components/shared/no-result'
 import { Button } from '@/components/ui/button'
-import { instructors } from '@/constants'
 import useTranslate from '@/hooks/use-transalte'
 import { MoveUpRight } from 'lucide-react'
 import Link from 'next/link'
 
-const Instructor = () => {
+interface Props {
+  instructors: IUser[]
+}
+
+const Instructor = ({ instructors }: Props) => {
   const t = useTranslate()
   return (
     <div className='container mx-auto max-w-6xl py-12 max-md:px-4'>
@@ -29,9 +34,16 @@ const Instructor = () => {
         </div>
       </div>
 
+      {instructors.length === 0 && (
+        <NoResult
+          title={' No Instructors'}
+          desc={'We will offer you to teach students!'}
+        />
+      )}
+
       <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4'>
         {instructors.map(item => (
-          <InstructorCard key={item.name} {...item} />
+          <InstructorCard key={item._id} instructor={item} />
         ))}
       </div>
 

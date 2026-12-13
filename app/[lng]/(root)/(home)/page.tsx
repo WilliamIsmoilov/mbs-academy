@@ -4,17 +4,20 @@ import Categories from './_components/categories'
 import Instructor from './_components/instructor'
 import LearningJourney from './_components/learning-journey'
 import { getFeaturedCourses } from '@/actions/course.action'
+import { getAdminInstructors } from '@/actions/user.actio'
 
 const HomePage = async () => {
-  const coursesJSON = await getFeaturedCourses()
+  const courses = await getFeaturedCourses()
+  const instructorData = await getAdminInstructors({ pageSize: 4 })
 
-  const courses = JSON.parse(JSON.stringify(coursesJSON))
   return (
     <>
       <Hero />
-      <FeaturedCourses courses={courses} />
+      <FeaturedCourses courses={JSON.parse(JSON.stringify(courses))} />
       <Categories />
-      <Instructor />
+      <Instructor
+        instructors={JSON.parse(JSON.stringify(instructorData.instructors))}
+      />
       <LearningJourney />
     </>
   )

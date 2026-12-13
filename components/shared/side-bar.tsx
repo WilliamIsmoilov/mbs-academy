@@ -22,7 +22,7 @@ const SideBar = ({ page }: Props) => {
     }
   }
   return (
-    <div className='fixed inset-0 mt-[10vh] h-[90vh] w-[300px] pl-8'>
+    <div className='fixed inset-0 mt-[10vh] h-[90vh] w-75 pl-8'>
       <div className='container mt-6'>
         <div className='flex flex-col space-y-3'>
           {getNavLinks().map(item => (

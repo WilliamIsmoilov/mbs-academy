@@ -244,6 +244,11 @@ export const instructorNavLinks = [
     route: '/instructor/settings',
     icon: Settings2,
   },
+  {
+    label: 'Notifications',
+    route: '/instructor/notifications',
+    icon: Bell,
+  },
 ]
 
 export const courseLevels = ['beginner', 'intermediate', 'advanced']
@@ -296,6 +301,7 @@ export const profileNavLinks = [
   { label: 'Credit cards', route: '/profile/credit-cards', icon: CreditCard },
   { label: 'Reviews', route: '/profile/reviews', icon: MessageSquareMore },
   { label: 'Settings', route: '/profile/settings', icon: Settings2 },
+  { label: 'Notifications', route: '/profile/notifications', icon: Bell },
 ]
 
 export const adminNavLinks = [

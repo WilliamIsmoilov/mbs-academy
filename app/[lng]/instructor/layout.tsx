@@ -1,5 +1,5 @@
 import { ChildProps } from '@/types/indeex'
-import React from 'react'
+
 import Navbar from '../../../components/shared/navbar'
 import SideBar from '../../../components/shared/side-bar'
 

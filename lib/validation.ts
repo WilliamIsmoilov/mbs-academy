@@ -83,3 +83,21 @@ export const addressSchema = z.object({
 export const couponSchema = z.object({
   code: z.string().min(3),
 })
+
+export const basicInstructorSchema = z.object({
+  name: z.string().min(3),
+  email: z.email(),
+  phone: z.string().min(7),
+})
+
+export const socialMediaSchema = z.object({
+  youtube: z.url(),
+  linkedIn: z.url(),
+  github: z.url(),
+  website: z.url(),
+})
+
+export const bioSchema = z.object({
+  job: z.string().min(3),
+  bio: z.string().min(10),
+})
