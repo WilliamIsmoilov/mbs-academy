@@ -4,7 +4,7 @@ import Categories from './_components/categories'
 import Instructor from './_components/instructor'
 import LearningJourney from './_components/learning-journey'
 import { getFeaturedCourses } from '@/actions/course.action'
-import { getAdminInstructors } from '@/actions/user.actio'
+import { getAdminInstructors } from '@/actions/user.action'
 
 const HomePage = async () => {
   const courses = await getFeaturedCourses()

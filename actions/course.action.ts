@@ -19,6 +19,7 @@ import { QueryFilter, Types } from 'mongoose'
 import Purchase from '@/database/purchase.model'
 import UserProgress from '@/database/user-progress.model'
 import Review from '@/database/review.model'
+import Instructor from '@/app/[lng]/(root)/(home)/_components/instructor'
 
 export const createCourse = async (course: ICreateCourse, clerkId: string) => {
   try {
@@ -42,6 +43,11 @@ export const getCourses = async (params: GetCourseParams) => {
     const courses = await Course.find({ instructor: user._id })
       .skip(skipAmount)
       .limit(pageSize)
+      .populate({
+        path: 'instructor',
+        model: User,
+        select: 'fullName picture',
+      })
 
     const totalCourses = await Course.find({
       instructor: user._id,

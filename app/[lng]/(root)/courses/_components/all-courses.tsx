@@ -59,7 +59,7 @@ const AllCourses = ({ result }: Props) => {
           <p>{t('sortBy')}</p>
 
           <Select onValueChange={onUpdateParams}>
-            <SelectTrigger className='w-[120px] bg-linear-to-r from-secondary to-background'>
+            <SelectTrigger className='w-30 bg-linear-to-r from-secondary to-background'>
               <SelectValue placeholder={t('filter')} />
             </SelectTrigger>
             <SelectContent>
@@ -74,7 +74,7 @@ const AllCourses = ({ result }: Props) => {
           </Select>
 
           <Select onValueChange={onUpdateParams}>
-            <SelectTrigger className='w-[120px] bg-linear-to-l from-secondary via-secondary to-background'>
+            <SelectTrigger className='w-30 bg-linear-to-l from-secondary via-secondary to-background'>
               <SelectValue placeholder={t('level')} />
             </SelectTrigger>
             <SelectContent>
@@ -89,7 +89,7 @@ const AllCourses = ({ result }: Props) => {
           </Select>
 
           <Select onValueChange={onUpdateParams}>
-            <SelectTrigger className='w-[120px] bg-linear-to-l from-secondary to-background'>
+            <SelectTrigger className='w-30 bg-linear-to-l from-secondary to-background'>
               <SelectValue placeholder={t('language')} />
             </SelectTrigger>
             <SelectContent>

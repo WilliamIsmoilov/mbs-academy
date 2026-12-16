@@ -32,7 +32,7 @@ function Pagination({ isNext, pageNumber }: Props) {
       <Button
         onClick={() => onNavigate('prev')}
         disabled={pageNumber === 1}
-        className='flex min-h-[36px] items-center justify-center gap-2 border'
+        className='flex min-h-9 items-center justify-center gap-2 border'
       >
         Prev
       </Button>
@@ -42,7 +42,7 @@ function Pagination({ isNext, pageNumber }: Props) {
       <Button
         onClick={() => onNavigate('next')}
         disabled={!isNext}
-        className='flex min-h-[36px] items-center justify-center gap-2 border'
+        className='flex min-h-9 items-center justify-center gap-2 border'
       >
         Next
       </Button>

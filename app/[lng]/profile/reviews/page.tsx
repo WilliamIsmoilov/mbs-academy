@@ -1,4 +1,4 @@
-import { getUserReviews } from '@/actions/user.actio'
+import { getUserReviews } from '@/actions/user.action'
 import InstructorReviewCard from '@/components/cards/instructor-review'
 import Header from '@/components/shared/header'
 import NoResult from '@/components/shared/no-result'

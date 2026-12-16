@@ -86,9 +86,21 @@ export const getAdminInstructors = async (params: GetPaginationParams) => {
       .sort({ createdAt: -1 })
 
     const totalInstructor = await User.countDocuments({ role: 'instructor' })
-    const isNext = totalInstructor > skipAmount * instructors.length
+    const isNext = totalInstructor > skipAmount + instructors.length
 
     return { instructors, totalInstructor, isNext }
+  } catch (err) {
+    const result = err as Error
+    throw new Error(result.message)
+  }
+}
+
+export const getInstructorsByAdmin = async () => {
+  try {
+    await connectToDatabase()
+    return await User.find({ approvedInstructor: true }).select(
+      'role email github   isAdmin youtube job website clerkId',
+    )
   } catch (err) {
     const result = err as Error
     throw new Error(result.message)

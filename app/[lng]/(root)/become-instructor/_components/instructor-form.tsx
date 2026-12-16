@@ -11,7 +11,7 @@ import {
   socialMediaSchema,
 } from '@/lib/validation'
 import z from 'zod'
-import { updateUser } from '@/actions/user.actio'
+import { updateUser } from '@/actions/user.action'
 import { useAuth } from '@clerk/nextjs'
 import FormHeader from '@/components/shared/form-header'
 import SecondForm from './second-form'
@@ -84,7 +84,6 @@ const InstructorForm = () => {
         updatedUser: {
           ...values,
           approvedInstructor: true,
-          role: 'instructor',
         },
       })
         .then(() => setStep(4))

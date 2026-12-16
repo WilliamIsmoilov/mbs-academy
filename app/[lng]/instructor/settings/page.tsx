@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Profile from './_components/profile'
 import Account from './_components/account'
 import { auth } from '@clerk/nextjs/server'
-import { getUserById } from '@/actions/user.actio'
+import { getUserById } from '@/actions/user.action'
 const Page = async () => {
   const { userId } = await auth()
   const userJSON = await getUserById(userId!)

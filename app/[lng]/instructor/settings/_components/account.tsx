@@ -17,7 +17,7 @@ import { FaLinkedinIn } from 'react-icons/fa6'
 import { z } from 'zod'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
-import { updateUser } from '@/actions/user.actio'
+import { updateUser } from '@/actions/user.action'
 import { toast } from 'sonner'
 
 const Account = (user: IUser) => {

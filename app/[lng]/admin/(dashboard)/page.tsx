@@ -1,7 +1,7 @@
 import { getAdminCourses } from '@/actions/course.action'
 import { getBalance } from '@/actions/payment.action'
 import { getAdminReviews } from '@/actions/review.action'
-import { getAdminInstructors } from '@/actions/user.actio'
+import { getAdminInstructors } from '@/actions/user.action'
 import AdminCourseCard from '@/components/cards/admin-course.card'
 import InstructorReviewCard from '@/components/cards/instructor-review'
 import InstructorCard from '@/components/cards/instructor.card'

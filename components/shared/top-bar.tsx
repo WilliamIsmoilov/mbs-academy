@@ -14,7 +14,7 @@ const TopBar = ({ label, description, extra }: Props) => {
   const t = useTranslate()
   return (
     <>
-      <div className='mt-20 h-12 bg-gradient-to-r from-secondary to-primary max-md:px-4'>
+      <div className='mt-20 h-12 bg-linear-to-r from-secondary to-primary max-md:px-4'>
         <div className='container mx-auto flex w-full max-w-6xl items-center'>
           <div className='flex items-center'>
             <Link
