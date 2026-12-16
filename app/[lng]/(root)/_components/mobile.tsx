@@ -17,6 +17,7 @@ import useTranslate from '@/hooks/use-transalte'
 import LangDropdown from '@/components/shared/lang-dropdown'
 import GlobalSearch from './global-search'
 import ModeToggle from '@/components/shared/mode-toggle'
+import { Suspense } from 'react'
 const Mobile = () => {
   const t = useTranslate()
   return (
@@ -49,7 +50,9 @@ const Mobile = () => {
             <Button size={'icon'} variant={'ghost'}>
               <ShoppingCart />
             </Button>
-            <GlobalSearch />
+            <Suspense fallback={null}>
+              <GlobalSearch />
+            </Suspense>
             <ModeToggle />
           </div>
         </div>

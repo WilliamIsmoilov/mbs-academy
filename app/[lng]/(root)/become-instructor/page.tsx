@@ -1,4 +1,3 @@
-'use server'
 import TopBar from '@/components/shared/top-bar'
 import Image from 'next/image'
 import InstructorForm from './_components/instructor-form'

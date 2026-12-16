@@ -15,6 +15,7 @@ import Mobile from './mobile'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useCart } from '@/hooks/use-carts'
+import { Suspense } from 'react'
 
 const Navbar = () => {
   const t = useTranslate()
@@ -50,7 +51,9 @@ const Navbar = () => {
         <div className='flex items-center gap-2'>
           <div className='flex items-center gap-2 md:border-r md:pr-3'>
             <div className='hidden md:flex gap-1'>
-              <GlobalSearch />
+              <Suspense fallback={null}>
+                <GlobalSearch />
+              </Suspense>
               <LangDropdown />
 
               <Button
