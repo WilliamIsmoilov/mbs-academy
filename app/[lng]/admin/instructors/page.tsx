@@ -13,7 +13,6 @@ import Item from './_component/item'
 
 const Page = async () => {
   const instructors = await getInstructorsByAdmin()
-  console.log(instructors)
 
   return (
     <>

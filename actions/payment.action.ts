@@ -4,8 +4,6 @@ import stripe from '@/lib/stripe'
 import { attachPayment, getCustomer } from './customer.action'
 import { generateNumericId } from '@/lib/utils'
 import { connectToDatabase } from '@/lib/mongoose'
-import { error } from 'console'
-import { da } from 'date-fns/locale'
 
 export const payment = async (
   price: number,

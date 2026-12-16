@@ -48,7 +48,6 @@ const AllReviws = (course: ICourse) => {
     }
   }
 
-  console.log(percentages)
   return (
     <>
       <Button
