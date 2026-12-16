@@ -39,7 +39,8 @@ const ThirdForm = ({ onHandler }: Props) => {
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel>
-              Your job <span className='text-red-500'>*</span>
+              {t('yourJob')}
+              <span className='text-red-500'>*</span>
             </FieldLabel>
             <Input
               {...field}
@@ -56,19 +57,19 @@ const ThirdForm = ({ onHandler }: Props) => {
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel>
-              Bio <span className='text-red-500'>*</span>
+              {t('bio')} <span className='text-red-500'>*</span>
             </FieldLabel>
             <Textarea
               {...field}
               className='bg-primary/10 h-32 resize-none'
-              placeholder='Tell us about yourself!'
+              placeholder={t('bioPlaceholder')}
             />
           </Field>
         )}
       />
 
       <Button size={'sm'} type='submit' className='w-fit p-3 py-5'>
-        <span>Next step</span>
+        <span>{t('nextStep')}</span>
       </Button>
     </form>
   )

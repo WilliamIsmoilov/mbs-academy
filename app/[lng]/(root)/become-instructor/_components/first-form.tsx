@@ -48,7 +48,7 @@ const FirstForm = ({ onHandler }: Props) => {
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel>
-              Email address <span className='text-red-500'>*</span>
+              {t('emailAddress')} <span className='text-red-500'>*</span>
             </FieldLabel>
             <Input
               {...field}
@@ -67,7 +67,7 @@ const FirstForm = ({ onHandler }: Props) => {
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel>
-              Full name <span className='text-red-500'>*</span>
+              {t('fullName')} <span className='text-red-500'>*</span>
             </FieldLabel>
             <Input
               {...field}
@@ -84,7 +84,7 @@ const FirstForm = ({ onHandler }: Props) => {
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel>
-              Mobile phone <span className='text-red-500'>*</span>
+              {t('mobilePhone')} <span className='text-red-500'>*</span>
             </FieldLabel>
             <Input
               {...field}
@@ -99,7 +99,7 @@ const FirstForm = ({ onHandler }: Props) => {
       />
 
       <Button size={'sm'} type='submit' className='w-fit p-3 py-5'>
-        <span>Next step</span>
+        <span> {t('nextStep')}</span>
       </Button>
     </form>
   )

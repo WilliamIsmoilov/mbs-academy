@@ -1,14 +1,17 @@
 import TopBar from '@/components/shared/top-bar'
 import Image from 'next/image'
 import InstructorForm from './_components/instructor-form'
+import { LngParams } from '@/types/indeex'
+import { translation } from '@/i18n/server'
 
-const Page = () => {
+const Page = async ({ params }: LngParams) => {
+  const { lng } = await params
+  const { t } = await translation(lng)
   return (
     <>
       <TopBar
-        label='Become an Instructor'
-        description='Teach what you love. Reach millions of students around the world.
-        We provide th tools and skills to teach what you love.'
+        label='becomeInstructor2'
+        description='becomeInstructorDescription'
       />
 
       <div className='container mx-auto mt-12 min-h-[50vh] max-w-6xl'>

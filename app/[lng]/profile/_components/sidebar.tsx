@@ -18,7 +18,7 @@ function SideBar() {
   const t = useTranslate()
 
   return (
-    <div className='fixed inset-y-0 right-0 w-[400px] border-l bg-gradient-to-b from-background to-secondary p-4 max-md:w-20 max-md:px-2'>
+    <div className='fixed inset-y-0 right-0 w-100 border-l bg-linear-to-b from-background to-secondary p-4 max-md:w-20 max-md:px-2'>
       <div className='flex items-center justify-between max-md:hidden'>
         <Logo />
 

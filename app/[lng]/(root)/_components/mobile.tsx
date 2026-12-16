@@ -5,6 +5,7 @@ import {
   Sheet,
   SheetContent,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { AlignCenter, ShoppingCart } from 'lucide-react'
@@ -27,7 +28,9 @@ const Mobile = () => {
       </SheetTrigger>
       <SheetContent side='top'>
         <SheetHeader>
-          <Logo />
+          <SheetTitle>
+            <Logo />
+          </SheetTitle>
           <Separator />
         </SheetHeader>
         <div className='mt-4 flex flex-col space-y-3 px-4'>

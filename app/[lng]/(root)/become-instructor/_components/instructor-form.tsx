@@ -19,12 +19,14 @@ import ThirdForm from './third-form'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import useTranslate from '@/hooks/use-transalte'
 
 const InstructorForm = () => {
   const [progress, setProgress] = useState(33)
   const [step, setStep] = useState(1)
   const [loading, setLoading] = useState(false)
   const { userId } = useAuth()
+  const t = useTranslate()
 
   const firstForm = () => {
     const onSubmit = async (values: z.infer<typeof basicInstructorSchema>) => {
@@ -41,9 +43,8 @@ const InstructorForm = () => {
     return (
       <>
         <FormHeader
-          title='Basic Information'
-          desc='We are excited to have on board! Please fill out the form below to get
-          started.'
+          title={t('basicInformation')}
+          desc={t('basicInformationDescription')}
         />
 
         <FirstForm onHandler={onSubmit} />
@@ -65,9 +66,8 @@ const InstructorForm = () => {
     return (
       <>
         <FormHeader
-          title='Social Media'
-          desc='We are excited to have tou on board! Please fill out
-           form below to get started. '
+          title={t('socialMedia')}
+          desc={t('basicInformationDescription')}
         />
 
         <SecondForm onHandler={onSubmit} />
@@ -92,9 +92,8 @@ const InstructorForm = () => {
     return (
       <>
         <FormHeader
-          title='Bio and profile'
-          desc='We are excited to have tou on board! Please fill out
-           form below to get started. '
+          title={t('bioAndProfile')}
+          desc={t('basicInformationDescription')}
         />
 
         <ThirdForm onHandler={onSubmit} />
@@ -113,17 +112,17 @@ const InstructorForm = () => {
           className='text-center'
         />
         <h1 className='font-space-grotesk text-xl font-bold'>
-          Thank you for your submission.
+          {t('thanksSubmission')}
         </h1>
         <p className='text-center text-xs text-muted-foreground'>
-          We will review your application and get back to you shortly.
+          {t('thanksSubmissionDescription1')}
         </p>
         <p className='text-center text-xs text-muted-foreground'>
-          Please check notifications for updates.
+          {t('thanksSubmissionDescription2')}
         </p>
         <Button className='mt-2  w-fit p-3 py-5' asChild>
           <Link href={'/profile/notifications'}>
-            <span>Notification</span>
+            <span>{t('notification')}</span>
           </Link>
         </Button>
       </div>

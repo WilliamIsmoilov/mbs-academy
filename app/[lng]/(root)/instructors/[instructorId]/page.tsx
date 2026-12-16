@@ -18,7 +18,6 @@ const Page = async ({ params, searchParams }: Props) => {
   const number = await searchParams
   const { lng } = await params
   const { t } = await translation(lng)
-  const { pi } = await searchParams
   const { instructorId } = await params
   const page = number.page ? +number.page : 1
 
@@ -32,7 +31,7 @@ const Page = async ({ params, searchParams }: Props) => {
 
   return (
     <>
-      <TopBar label='Single Instructor' extra={user.fullName} />
+      <TopBar label='singleInstructor' extra={user.fullName} />
 
       <div className='container mx-auto mt-12 max-w-6xl'>
         <div className='mt-6 flex items-center gap-6 max-md:flex-col'>
@@ -52,13 +51,13 @@ const Page = async ({ params, searchParams }: Props) => {
               <div className='flex items-center gap-1'>
                 <PiStudentBold />
                 <span className='font-space-grotesk font-bold'>
-                  {result.totalStudents} Students
+                  {result.totalStudents} {t('students')}
                 </span>
               </div>
               <div className='flex items-center gap-1'>
                 <FaList />
                 <span className='font-space-grotesk font-bold'>
-                  {result.totalCourses} Courses
+                  {result.totalCourses} {t('courses')}
                 </span>
               </div>
             </div>
@@ -67,7 +66,7 @@ const Page = async ({ params, searchParams }: Props) => {
         </div>
 
         <h1 className='mt-4 text-center font-space-grotesk text-4xl font-bold'>
-          All Courses
+          {t('allCourses')}
         </h1>
 
         {result.courses.length === 0 && (

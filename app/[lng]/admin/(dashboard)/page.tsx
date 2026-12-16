@@ -1,17 +1,22 @@
 import { getAdminCourses } from '@/actions/course.action'
 import { getBalance } from '@/actions/payment.action'
 import { getAdminReviews } from '@/actions/review.action'
-import { getAdminInstructors } from '@/actions/user.action'
+import { getAdminInstructors, getRole } from '@/actions/user.action'
 import AdminCourseCard from '@/components/cards/admin-course.card'
 import InstructorReviewCard from '@/components/cards/instructor-review'
 import InstructorCard from '@/components/cards/instructor.card'
 
 import StatisticCard from '@/components/cards/statistics.card'
 import Header from '@/components/shared/header'
+import { auth } from '@clerk/nextjs/server'
 import { MessagesSquare, MonitorPlay, User } from 'lucide-react'
+import { redirect } from 'next/navigation'
 import { GrMoney } from 'react-icons/gr'
 
 const Page = async () => {
+  const { userId } = await auth()
+  const user = await getRole(userId!)
+  if (!user.isAdmin) return redirect('/')
   const courseData = await getAdminCourses({})
   const reviewData = await getAdminReviews({})
   const instructorData = await getAdminInstructors({})

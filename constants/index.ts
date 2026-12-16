@@ -295,13 +295,13 @@ export const editorConfig = {
 }
 
 export const profileNavLinks = [
-  { label: 'Dashboard', route: '/profile', icon: GaugeCircle },
-  { label: 'My Courses', route: '/profile/my-courses', icon: MonitorPlay },
-  { label: 'Wishlist', route: '/profile/wishlist', icon: ListVideo },
-  { label: 'Credit cards', route: '/profile/credit-cards', icon: CreditCard },
-  { label: 'Reviews', route: '/profile/reviews', icon: MessageSquareMore },
-  { label: 'Settings', route: '/profile/settings', icon: Settings2 },
-  { label: 'Notifications', route: '/profile/notifications', icon: Bell },
+  { label: 'dashboard', route: '/profile', icon: GaugeCircle },
+  { label: 'myCourses', route: '/profile/my-courses', icon: MonitorPlay },
+  { label: 'wishlist', route: '/profile/wishlist', icon: ListVideo },
+  { label: 'creditCards', route: '/profile/credit-cards', icon: CreditCard },
+  { label: 'reviews', route: '/profile/reviews', icon: MessageSquareMore },
+  { label: 'settings', route: '/profile/settings', icon: Settings2 },
+  { label: 'notification', route: '/profile/notifications', icon: Bell },
 ]
 
 export const adminNavLinks = [

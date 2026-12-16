@@ -38,7 +38,8 @@ const SecondForm = ({ onHandler }: Props) => {
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel>
-              Portfolio website <span className='text-red-500'>*</span>
+              {t('portfolioWebsite')}
+              <span className='text-red-500'>*</span>
             </FieldLabel>
             <Input
               {...field}
@@ -109,7 +110,7 @@ const SecondForm = ({ onHandler }: Props) => {
       />
 
       <Button size={'sm'} type='submit' className='w-fit p-3 py-5'>
-        <span>Next step</span>
+        <span>{t('nextStep')}</span>
       </Button>
     </form>
   )

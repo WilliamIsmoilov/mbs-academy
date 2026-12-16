@@ -57,6 +57,19 @@ export const getUserById = async (clerkId: string) => {
   }
 }
 
+export const getUser = async (clerkId: string) => {
+  try {
+    await connectToDatabase()
+    const data = await User.findOne({ clerkId }).select(
+      'isAdmin fullName picture clerkId email role ',
+    )
+
+    return JSON.parse(JSON.stringify(data))
+  } catch (err) {
+    throw new Error('Error getting user. Please try again.')
+  }
+}
+
 export const getUserReviews = async (clerkId: string) => {
   try {
     await connectToDatabase()
@@ -101,6 +114,17 @@ export const getInstructorsByAdmin = async () => {
     return await User.find({ approvedInstructor: true }).select(
       'role email github   isAdmin youtube job website clerkId',
     )
+  } catch (err) {
+    const result = err as Error
+    throw new Error(result.message)
+  }
+}
+
+export const getRole = async (clerkId: string) => {
+  try {
+    await connectToDatabase()
+    const user = await User.findOne({ clerkId }).select('role isAdmin')
+    return user
   } catch (err) {
     const result = err as Error
     throw new Error(result.message)

@@ -10,9 +10,13 @@ import { getCourses } from '@/actions/course.action'
 import { auth } from '@clerk/nextjs/server'
 import { formatAndDivideNumber } from '@/lib/utils'
 import { getReviews } from '@/actions/review.action'
+import { getRole } from '@/actions/user.action'
+import { redirect } from 'next/navigation'
 
 const Dashboard = async () => {
   const { userId } = await auth()
+  const user = await getRole(userId!)
+  if (user.role !== 'instructor') return redirect('/')
   const result = await getCourses({ clerkId: userId! })
   const { review, totalReview, isNext } = await getReviews({ clerkId: userId! })
   return (
