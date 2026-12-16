@@ -5,6 +5,7 @@ import Instructor from './_components/instructor'
 import LearningJourney from './_components/learning-journey'
 import { getFeaturedCourses } from '@/actions/course.action'
 import { getAdminInstructors } from '@/actions/user.action'
+import { Suspense } from 'react'
 
 const HomePage = async () => {
   const courses = await getFeaturedCourses()
@@ -13,7 +14,10 @@ const HomePage = async () => {
   return (
     <>
       <Hero />
-      <FeaturedCourses courses={JSON.parse(JSON.stringify(courses))} />
+      <Suspense fallback={null}>
+        <FeaturedCourses courses={JSON.parse(JSON.stringify(courses))} />
+      </Suspense>
+
       <Categories />
       <Instructor
         instructors={JSON.parse(JSON.stringify(instructorData.instructors))}

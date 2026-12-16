@@ -3,6 +3,7 @@ import TopBar from '@/components/shared/top-bar'
 import { getAllCourses } from '@/actions/course.action'
 import { SearchParamsProps } from '@/app.types'
 import AllCourses from './_components/all-courses'
+import { Suspense } from 'react'
 
 const page = async ({ searchParams }: SearchParamsProps) => {
   const params = await searchParams
@@ -16,7 +17,9 @@ const page = async ({ searchParams }: SearchParamsProps) => {
   return (
     <>
       <TopBar label='allCourses' description='allCourseDescription' />
-      <AllCourses result={result} />
+      <Suspense fallback={null}>
+        <AllCourses result={result} />
+      </Suspense>
     </>
   )
 }
