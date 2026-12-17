@@ -16,6 +16,7 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useCart } from '@/hooks/use-carts'
 import { Suspense } from 'react'
+import Notification from '@/components/shared/notification'
 
 const Navbar = () => {
   const t = useTranslate()
@@ -55,6 +56,7 @@ const Navbar = () => {
                 <GlobalSearch />
               </Suspense>
               <LangDropdown />
+              <Notification />
 
               <Button
                 size='icon'

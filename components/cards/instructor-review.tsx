@@ -13,6 +13,8 @@ import { setFlag } from '@/actions/review.action'
 import { toast } from 'sonner'
 import { FaCheck } from 'react-icons/fa6'
 import { FaTimes } from 'react-icons/fa'
+import { sendNotification } from '@/actions/notification.action'
+import useTranslate from '@/hooks/use-transalte'
 const ReactStars = dynamic(() => import('react-stars'), { ssr: false })
 
 interface Props {
@@ -23,11 +25,16 @@ interface Props {
 const InstructorReviewCard = ({ review, isProfile, isAdmin }: Props) => {
   const [isLoading, setIsLoading] = useState(false)
   const pathname = usePathname()
+  const t = useTranslate()
   const handleFlag = async () => {
     setIsLoading(true)
-    const promise = setFlag(review._id, !review.isFlag, pathname).finally(() =>
+    const upd = setFlag(review._id, !review.isFlag, pathname).finally(() =>
       setIsLoading(false),
     )
+
+    const not = sendNotification(review.user.clerkId, 'messageReviewFlagged')
+
+    const promise = Promise.all([upd, not])
 
     toast.promise(promise, {
       loading: 'Loading...',
@@ -78,6 +85,7 @@ const InstructorReviewCard = ({ review, isProfile, isAdmin }: Props) => {
           size={'icon'}
           className='self-start'
           onClick={handleFlag}
+          disabled={isLoading}
         >
           <Flag
             className={cn(

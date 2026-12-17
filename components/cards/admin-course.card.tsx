@@ -5,8 +5,41 @@ import { Card, CardContent } from '../ui/card'
 import Image from 'next/image'
 import { Separator } from '../ui/separator'
 import { Button } from '../ui/button'
+import { usePathname } from 'next/navigation'
+import { updateCourse } from '@/actions/course.action'
+import { sendNotification } from '@/actions/notification.action'
+import { toast } from 'sonner'
+import useTranslate from '@/hooks/use-transalte'
 
 const AdminCourseCard = ({ course }: { course: ICourse }) => {
+  const pathname = usePathname()
+  const t = useTranslate()
+  const onToggleStatus = () => {
+    let upd
+    let not
+
+    if (course.published) {
+      upd = updateCourse(course._id, { published: false }, pathname)
+      not = sendNotification(
+        course.instructor.clerkId,
+        'messageCourseUnpublished',
+      )
+    } else {
+      upd = updateCourse(course._id, { published: true }, pathname)
+      not = sendNotification(
+        course.instructor.clerkId,
+        'messageCoursePublished',
+      )
+    }
+
+    const promise = Promise.all([upd, not])
+
+    toast.promise(promise, {
+      loading: t('loading'),
+      success: t('successfully'),
+      error: t('error'),
+    })
+  }
   return (
     <Card className='w-full pt-0 bg-background'>
       <CardContent className='relative h-56 w-full'>
@@ -43,6 +76,7 @@ const AdminCourseCard = ({ course }: { course: ICourse }) => {
             rounded={'full'}
             size={'sm'}
             variant={course.published ? 'destructive' : 'default'}
+            onClick={onToggleStatus}
           >
             {course.published ? 'Unpublish' : 'Publish'}
           </Button>

@@ -54,7 +54,11 @@ export const getReviews = async (params: GetReviewParams) => {
 
     const review = await Review.find({ course: { $in: courses } })
       .sort({ createdAt: -1 })
-      .populate({ path: 'user', model: User, select: 'fullName picture' })
+      .populate({
+        path: 'user',
+        model: User,
+        select: 'fullName picture clerkId',
+      })
       .populate({ path: 'course', model: Course, select: 'title' })
       .skip(skipAmount)
       .limit(pageSize)
@@ -145,7 +149,11 @@ export const getAdminReviews = async (params: GetPaginationParams) => {
       .sort({ createdAt: -1 })
       .skip(skipAmount)
       .limit(pageSize)
-      .populate({ path: 'user', model: User, select: 'fullName picture' })
+      .populate({
+        path: 'user',
+        model: User,
+        select: 'fullName picture clerkId',
+      })
       .populate({ path: 'course', model: Course, select: 'title' })
 
     const totalReviews = await Review.countDocuments()

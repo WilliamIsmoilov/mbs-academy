@@ -78,7 +78,11 @@ export const getUserReviews = async (clerkId: string) => {
 
     const reviews = await Review.find({ user: user._id })
       .sort({ createdAt: -1 })
-      .populate({ path: 'user', model: User, select: 'fullName picture' })
+      .populate({
+        path: 'user',
+        model: User,
+        select: 'fullName picture clerkId',
+      })
       .populate({ path: 'course', model: Course, select: 'title' })
 
     return reviews

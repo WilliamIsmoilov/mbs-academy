@@ -22,6 +22,7 @@ import { useEffect, useState } from 'react'
 import z from 'zod'
 import { Label } from '@/components/ui/label'
 import PaymentForm from '@/components/forms/payment.form'
+import { sendNotification } from '@/actions/notification.action'
 
 interface Props {
   cards: ICard[]
@@ -90,8 +91,10 @@ const Checkout = ({ cards, coupon }: Props) => {
         setError(`${t('paymentError')} ${error.message}`)
       } else {
         for (const course of carts) {
-          purchaseCourse(course._id, userId!)
+          await purchaseCourse(course._id, userId!)
+          await sendNotification(course.instructor.clerkId, 'messageCourseSold')
         }
+        await sendNotification(userId!, 'messageCoursePurchased')
         router.push(`/shopping/success?pi=${paymentIntent.id}`)
         setTimeout(clearCart, 5000)
       }

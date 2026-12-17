@@ -17,7 +17,7 @@ const useUser = () => {
     }
 
     userId && getData()
-  }, [userId])
+  }, [])
 
   return { user }
 }

@@ -20,6 +20,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import useTranslate from '@/hooks/use-transalte'
+import { sendNotification } from '@/actions/notification.action'
 
 const InstructorForm = () => {
   const [progress, setProgress] = useState(33)
@@ -79,7 +80,7 @@ const InstructorForm = () => {
     const onSubmit = async (values: z.infer<typeof bioSchema>) => {
       setLoading(true)
 
-      return updateUser({
+      const upd = updateUser({
         clerkId: userId!,
         updatedUser: {
           ...values,
@@ -88,6 +89,10 @@ const InstructorForm = () => {
       })
         .then(() => setStep(4))
         .finally(() => setLoading(false))
+
+      const not = sendNotification(userId!, 'messageInstructorApproved')
+
+      return Promise.all([upd, not])
     }
     return (
       <>
