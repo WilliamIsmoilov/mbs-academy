@@ -2,6 +2,13 @@ import ContactForm from '@/components/forms/contact-form'
 import TopBar from '@/components/shared/top-bar'
 import { translation } from '@/i18n/server'
 import { Mail, Phone } from 'lucide-react'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'MBS Academy | Contact',
+  description:
+    'If you have any questions, contact us. Our operators are ready to help you.',
+}
 
 const ContactPage = async ({
   params,

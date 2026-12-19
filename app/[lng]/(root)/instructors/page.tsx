@@ -3,6 +3,13 @@ import { SearchParamsProps } from '@/app.types'
 import InstructorCard from '@/components/cards/instructor.card'
 import Pagination from '@/components/shared/pagination'
 import TopBar from '@/components/shared/top-bar'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'MBS Academy | All Instructors',
+  description:
+    'A list of all the instructors available on our platform. Find the instructor that suits you and start learning!',
+}
 
 const Page = async ({ searchParams }: SearchParamsProps) => {
   const params = await searchParams

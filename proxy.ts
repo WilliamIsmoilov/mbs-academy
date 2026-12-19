@@ -11,7 +11,7 @@ const isPublicRoute = createRouteMatcher([
   '/',
   '/:lng',
   '/:lng/courses',
-  '/:lng/courses/:slug',
+  '/:lng/course(.*)',
   '/:lng/blogs',
   '/:lng/blogs/:slug',
   '/:lng/contact',
@@ -19,6 +19,15 @@ const isPublicRoute = createRouteMatcher([
   '/:lng/sign-up',
   '/:lng/api/uploadthing',
   '/:lng/api/webhook',
+  '/:lng/instructors(.*)',
+
+  '/course(.*)',
+  '/instructors(.*)',
+  '/blogs(.*)',
+  '/sign-in(.*)',
+  '/sign-up(.*)',
+  '/api/uploadthing(.*)',
+  '/api/webhook(.*)',
 ])
 
 export default clerkMiddleware(async (auth, req) => {

@@ -9,6 +9,27 @@ import Image from 'next/image'
 import { FaList } from 'react-icons/fa'
 import { PiStudentBold } from 'react-icons/pi'
 import SocialMedia from './_components/social-media'
+import { Metadata, ResolvingMetadata } from 'next'
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ instructorId: string; lng: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { instructorId } = await params
+  const user = await getUserById(instructorId)
+
+  if (!user) return { title: 'Instructor not found' }
+
+  return {
+    title: `Instructor: ${user.fullName}`,
+    description: `About the instructor: ${user.bio}`,
+    openGraph: {
+      images: user.picture,
+      title: `Instructor: ${user.fullName}`,
+      description: `About the instructor: ${user.bio}`,
+    },
+  }
+}
 
 interface Props extends SearchParamsProps {
   params: Promise<{ lng: string; instructorId: string }>

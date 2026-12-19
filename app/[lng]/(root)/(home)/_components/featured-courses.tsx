@@ -51,14 +51,14 @@ const FeaturedCourses = ({ courses }: Props) => {
           </p>
         </div>
 
-        <div className='flex items-center justify-center gap-1 self-end max-md:mt-4 max-md:w-full max-md:rounded-full max-md:bg-primary max-md:p-2'>
+        <div className='flex items-center justify-center gap-1 self-end max-md:mt-4 max-md:w-full max-md:justify-start max-md:overflow-x-auto max-md:rounded-full max-md:bg-primary max-md:p-2 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden'>
           {filterCourses.map(item => (
             <Button
               key={item.name}
               rounded={'full'}
               variant={item.name === 'all' ? 'secondary' : 'ghost'}
               className={cn(
-                'font-medium max-md:bg-secondary px-4 py-5 w-1/4 ',
+                'font-medium max-md:bg-secondary px-4 py-5 w-1/4 max-md:h-auto max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:whitespace-normal max-md:px-1 max-md:py-2 max-md:text-center max-md:text-xs max-md:leading-tight',
                 item.name === 'all' && 'text-primary',
               )}
               onClick={() => onUpdateParams(item.name)}

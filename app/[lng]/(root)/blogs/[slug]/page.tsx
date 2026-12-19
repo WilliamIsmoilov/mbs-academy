@@ -7,6 +7,25 @@ import Image from 'next/image'
 import parse from 'html-react-parser'
 import { Separator } from '@/components/ui/separator'
 import ShareBtns from './_components/share-btns'
+import { Metadata, ResolvingMetadata } from 'next'
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string; lng: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { slug } = await params
+  const blog = await getDetailedBlog(slug)
+
+  return {
+    title: blog.title,
+    description: blog.description,
+    openGraph: {
+      images: blog.image.url,
+      title: blog.title,
+      description: blog.description,
+    },
+  }
+}
 
 const BlogSlug = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { slug } = await params

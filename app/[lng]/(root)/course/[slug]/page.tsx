@@ -19,6 +19,28 @@ import {
   getIsPurchased,
 } from '@/actions/course.action'
 import { auth } from '@clerk/nextjs/server'
+import { Metadata, ResolvingMetadata } from 'next'
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string; lng: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { slug } = await params
+  const course = await getDetailedCourse(slug)
+
+  if (!course) return { title: 'Course not found' }
+
+  return {
+    title: course.title,
+    description: course.description,
+    openGraph: {
+      images: course.previewImage,
+      title: course.title,
+      description: course.description,
+    },
+    keywords: course.tags,
+  }
+}
 
 interface Props {
   params: Promise<{ lng: string; slug: string }>
@@ -30,9 +52,13 @@ const Page = async ({ params }: Props) => {
   const { t } = await translation(lng)
   const courseJSON = await getDetailedCourse(slug)
   const coursesJSON = await getFeaturedCourses()
-  const isPurchased = await getIsPurchased(userId!, slug)
   const course = JSON.parse(JSON.stringify(courseJSON))
   const courses = JSON.parse(JSON.stringify(coursesJSON))
+
+  let isPurchased
+  if (userId) {
+    isPurchased = await getIsPurchased(userId!, slug)
+  }
   return (
     <>
       <TopBar label='allCourses' extra='Full Courses ReactJS' />
@@ -44,7 +70,7 @@ const Page = async ({ params }: Props) => {
             <Overview {...course} />
           </div>
           <div className='col-span-1 max-lg:col-span-3'>
-            <Description course={course} isPurchased={isPurchased} />
+            <Description course={course} isPurchased={!!isPurchased} />
           </div>
         </div>
 

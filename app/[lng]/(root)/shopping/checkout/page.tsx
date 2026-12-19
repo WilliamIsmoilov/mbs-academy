@@ -5,6 +5,12 @@ import React from 'react'
 import CheckoutElement from './_components/checkout-element'
 import { auth } from '@clerk/nextjs/server'
 import { getCustomerCards } from '@/actions/customer.action'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'MBS Academy | Checkout',
+  description: 'Course purchase page',
+}
 
 const Page = async ({ params }: LngParams) => {
   const { lng } = await params

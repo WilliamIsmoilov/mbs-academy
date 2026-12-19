@@ -8,7 +8,7 @@ function Layout({ children }: ChildProps) {
     <>
       <Navbar isProfile />
       <SideBar page='admin' />
-      <main className='w-full pl-80 pt-[12vh] px-4'>
+      <main className='w-full pl-80 pt-[12vh] px-4 max-md:pl-25'>
         <div className='size-full rounded-md bg-secondary px-4 pb-4'>
           {children}
         </div>
