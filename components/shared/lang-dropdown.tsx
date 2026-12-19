@@ -27,6 +27,7 @@ function LanguageDropdown({ isMobile = false }: Props) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
+          aria-label='language-dropdown'
           variant='ghost'
           size={'icon'}
           className={cn(

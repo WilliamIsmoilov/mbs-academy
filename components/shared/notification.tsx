@@ -26,12 +26,13 @@ const Notification = () => {
 
   return (
     <Button
+      aria-label='notification'
       size={'icon'}
       variant={count === 0 ? 'ghost' : 'secondary'}
       asChild
       className='relative'
     >
-      <Link href={'/profile/notifications'}>
+      <Link href={'/profile/notifications'} aria-label='notification'>
         <Bell />
         {count > 0 && (
           <div className='absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-destructive'>

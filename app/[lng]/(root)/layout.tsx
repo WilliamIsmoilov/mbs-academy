@@ -6,7 +6,7 @@ function Layout({ children }: ChildProps) {
   return (
     <div>
       <Navbar />
-      {children}
+      <main>{children}</main>
       <Footer />
     </div>
   )

@@ -59,12 +59,13 @@ const Navbar = () => {
               <Notification />
 
               <Button
+                aria-label='shopping-cart'
                 size='icon'
                 variant={cartsLength() ? 'secondary' : 'ghost'}
                 asChild
                 className='relative'
               >
-                <Link href={'/shopping/cart'}>
+                <Link href={'/shopping/cart'} aria-label='shopping-cart'>
                   <ShoppingCart />
                   {cartsLength() ? (
                     <div className='absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-destructive'>
@@ -90,13 +91,19 @@ const Navbar = () => {
                 variant='ghost'
                 rounded='full'
                 className='md:flex hidden'
+                aria-label='login'
               >
                 {t('logIn')}
               </Button>
             </SignInButton>
 
             <SignUpButton mode='modal'>
-              <Button rounded='full' size='lg' className='md:flex hidden'>
+              <Button
+                rounded='full'
+                size='lg'
+                className='md:flex hidden text-white'
+                aria-label='signup'
+              >
                 {t('signUp')}
               </Button>
             </SignUpButton>

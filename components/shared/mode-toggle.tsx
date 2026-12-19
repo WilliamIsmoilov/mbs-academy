@@ -18,11 +18,21 @@ const ModeToggle = () => {
   }, [])
 
   return mount && resolvedTheme === 'dark' ? (
-    <Button size={'icon'} variant={'ghost'} onClick={() => setTheme('light')}>
+    <Button
+      size={'icon'}
+      variant={'ghost'}
+      onClick={() => setTheme('light')}
+      aria-label='mode-toggle-to-light'
+    >
       <Sun />
     </Button>
   ) : (
-    <Button size={'icon'} variant={'ghost'} onClick={() => setTheme('dark')}>
+    <Button
+      size={'icon'}
+      variant={'ghost'}
+      onClick={() => setTheme('dark')}
+      aria-label='mode-toggle-to-dark'
+    >
       <Moon />
     </Button>
   )

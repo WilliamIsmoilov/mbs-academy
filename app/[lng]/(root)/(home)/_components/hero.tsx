@@ -24,13 +24,23 @@ const Hero = () => {
           </h1>
           <p className='text-muted-foreground'>{t('heroDescription')}</p>
           <div className='flex gap-4'>
-            <Link href={'/courses'}>
-              <Button variant={'outline'} size={'lg'} rounded={'full'}>
+            <Link href={'/courses'} aria-label='course find'>
+              <Button
+                variant={'outline'}
+                size={'lg'}
+                rounded={'full'}
+                aria-label='course find'
+              >
                 {t('findCourses')}
               </Button>
             </Link>
-            <Link href={'/blogs'}>
-              <Button size={'lg'} rounded={'full'}>
+            <Link href={'/blogs'} aria-label='blogs'>
+              <Button
+                size={'lg'}
+                rounded={'full'}
+                aria-label='blogs'
+                className='text-white'
+              >
                 {t('blogs')}
               </Button>
             </Link>
@@ -42,7 +52,8 @@ const Hero = () => {
           alt='hero'
           width={520}
           height={520}
-          className='self-end object-cover'
+          sizes='(max-width:520px) 100vw, (max-width:520px) 50vw, 33vw'
+          className='self-end object-cover h-auto w-full'
         />
       </div>
 

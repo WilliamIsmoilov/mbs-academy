@@ -23,7 +23,7 @@ const Mobile = () => {
   return (
     <Sheet>
       <SheetTrigger asChild className='md:hidden'>
-        <Button variant={'ghost'} size={'icon'}>
+        <Button variant={'ghost'} size={'icon'} aria-label='mobile-humberger'>
           <AlignCenter />
         </Button>
       </SheetTrigger>
