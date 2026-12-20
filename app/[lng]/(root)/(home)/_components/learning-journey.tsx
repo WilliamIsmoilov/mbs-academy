@@ -21,10 +21,10 @@ const LearningJourney = () => {
             className='flex flex-col items-center justify-center rounded-md bg-secondary p-6 text-center'
           >
             <Image src={item.image} alt={item.title} width={70} height={70} />
-            <h2 className='mt-2 line-clamp-1 font-space-grotesk text-lg font-bold '>
+            <h2 className='mt-2 line-clamp-1 font-spaceGrotesk text-lg font-bold '>
               {t(item.title)}
             </h2>
-            <p className='line-clamp-2  text-white/80 text-sm'>
+            <p className='line-clamp-2  text-sm opacity-80'>
               {t(item.excerpt)}
             </p>
           </div>

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://mbsacademy',
     locale: 'en_EN',
-    images: '',
+    images: '/mbshero.jpg',
     countryName: 'Uzbekistan',
     siteName: ' MBS Academy',
     emails: 'williamismoilov@gmail.com',
