@@ -26,19 +26,23 @@ export async function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mbsacademy'),
+  metadataBase: new URL('https://mbs-academy.vercel.app'),
   title: 'MBS Academy',
   description:
     'MBS Academy learn till death! Coding lessons, experiences with real projects and most importantly high quality education.',
   icons: {
     icon: '/logo.png',
   },
-  authors: [{ name: ' William Ismoilov', url: 'https://mbsacademy' }],
+  authors: [
+    { name: ' William Ismoilov', url: 'https://mbs-academy.vercel.app' },
+  ],
   openGraph: {
     title: 'MBS Academy | Programming courses',
+    description:
+      'MBS Academy learn till death! Coding lessons, experiences with real projects and most importantly high quality education.',
     type: 'website',
-    url: 'https://mbsacademy',
-    locale: 'en_EN',
+    url: 'https://mbs-academy.vercel.app',
+    locale: 'en_US',
     images: '/mbshero.jpg',
     countryName: 'Uzbekistan',
     siteName: ' MBS Academy',
