@@ -64,6 +64,7 @@ export const getUser = async (clerkId: string) => {
     const data = await User.findOne({ clerkId }).select(
       'isAdmin fullName picture clerkId email role ',
     )
+    if (!data) return 'notFound'
 
     return JSON.parse(JSON.stringify(data))
   } catch (err) {
@@ -102,6 +103,7 @@ export const getAdminInstructors = async (params: GetPaginationParams) => {
       .skip(skipAmount)
       .limit(pageSize)
       .sort({ createdAt: -1 })
+      .select('picture fullName job _id')
 
     const totalInstructor = await User.countDocuments({ role: 'instructor' })
     const isNext = totalInstructor > skipAmount + instructors.length
